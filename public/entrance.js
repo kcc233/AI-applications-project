@@ -25,10 +25,11 @@ const loginMessage = document.querySelector('#xp-login-message');
 let loginPending = false;
 let signupPending = false;
 
-function openDesktop() {
+function openDesktop(user = null) {
   loginForm.querySelector('#xp-password').value = '';
   entrance.hidden = true;
   xpDesktop.hidden = false;
+  document.dispatchEvent(new CustomEvent('desktoplogin', { detail: { email: user?.email || null } }));
   updateDesktopClock();
   museumShortcut.focus({ preventScroll: true });
 }
@@ -108,8 +109,8 @@ loginForm.addEventListener('submit', async event => {
   loginPending = true;
   setFormBusy(loginForm, loginPanel, true);
   try {
-    await window.ReeceAccounts.signIn(username, password);
-    openDesktop();
+    const user = await window.ReeceAccounts.signIn(username, password);
+    openDesktop(user);
   } catch (error) {
     loginMessage.textContent = error.message;
   } finally {

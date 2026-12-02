@@ -1,6 +1,7 @@
 'use strict';
 
 (() => {
+  let currentUser = null;
   const messages = {
     EMAIL_EXISTS: 'An account with this email already exists. Please log in instead.',
     INVALID_EMAIL: 'Please enter a valid email address.',
@@ -47,6 +48,12 @@
 
   window.ReeceAccounts = {
     signUp: (email, password) => request('signUp', email, password),
-    signIn: (email, password) => request('signInWithPassword', email, password),
+    async signIn(email, password) {
+      const user = await request('signInWithPassword', email, password);
+      currentUser = Object.freeze(user);
+      return currentUser;
+    },
+    get currentUser() { return currentUser; },
+    signOut() { currentUser = null; },
   };
 })();

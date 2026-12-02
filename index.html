@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="portfolio.css">
     <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="start-menu.css?v=eyefind-1">
     <link rel="preload" as="image" href="assets/doe-preview/rising-smoke-frames.png">
     <link rel="preload" as="image" href="assets/moonlit/fire-breath-frames.png">
     <link rel="preload" as="image" href="assets/doe-hologram/activation.png">
@@ -22,10 +23,11 @@
     <script src="doe-carousel.js" defer></script>
     <script src="airpod-book.js" defer></script>
     <script src="firebase-web-config.js" defer></script>
-    <script src="account-auth.js" defer></script>
-    <script src="entrance.js" defer></script>
+    <script src="account-auth.js?v=start-menu-1" defer></script>
+    <script src="entrance.js?v=start-menu-1" defer></script>
     <script src="portfolio.js" defer></script>
     <script src="about.js" defer></script>
+    <script src="start-menu.js" defer></script>
       <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/branding/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/branding/favicon-180.png">
@@ -98,10 +100,10 @@
         </button>
       </div>
       <footer class="xp-taskbar" aria-label="Desktop taskbar">
-        <span class="xp-start" aria-hidden="true">
-          <span class="xp-flag xp-start-flag"><i></i><i></i><i></i><i></i></span>
+        <button id="xp-start-button" class="xp-start" type="button" aria-expanded="false" aria-controls="xp-start-menu">
+          <span class="xp-flag xp-start-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           start
-        </span>
+        </button>
         <span class="xp-taskbar-user">Reece's computer</span>
         <button id="xp-museum-task" class="xp-museum-task" type="button" aria-controls="xp-game-window" aria-label="Focus museum.exe" hidden>
           <img src="assets/desktop/controller.png" width="20" height="20" alt="">museum.exe
@@ -111,6 +113,43 @@
         <time id="xp-desktop-clock" class="xp-desktop-clock"></time>
       </footer>
     </section>
+    <aside id="xp-start-menu" class="xp-start-menu" aria-label="Start menu" hidden>
+      <svg class="xp-menu-symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="xp-icon-mail" viewBox="0 0 32 32"><rect x="3" y="8" width="24" height="19" rx="2" fill="#fff9df" stroke="#6383b4"/><path d="m4 9 11 10L26 9M4 26l8-10m14 10-8-10" fill="none" stroke="#5d87b5" stroke-width="2"/><path d="m20 2 10 5-10 5" fill="#5a9fd8"/></symbol>
+        <symbol id="xp-icon-media" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#6baccb" stroke="#275c8d"/><path d="M4 16a12 12 0 0 1 21-8" fill="none" stroke="#e9cd45" stroke-width="4"/><path d="M7 25a12 12 0 0 0 21-9" fill="none" stroke="#5c9a4e" stroke-width="4"/><circle cx="16" cy="16" r="9" fill="#fff8d4"/><path d="m13 10 10 6-10 6" fill="#e98025"/></symbol>
+        <symbol id="xp-icon-folder" viewBox="0 0 32 32"><path d="M3 8h10l3 4h13v16H3Z" fill="#f0c44d" stroke="#b7943f"/><path d="m4 14 26-2-4 16H2Z" fill="#ffe69a" stroke="#c0a04c"/><path d="M10 4h11v13H10Z" fill="#fff" stroke="#8ba8c3"/><path d="M12 8h7m-7 3h7" stroke="#859bb2"/></symbol>
+        <symbol id="xp-icon-pictures" viewBox="0 0 32 32"><use href="#xp-icon-folder"/><rect x="11" y="5" width="16" height="14" fill="#d6f2ff" stroke="#718da4"/><circle cx="22" cy="9" r="2" fill="#ebc752"/><path d="m12 18 5-6 4 4 3-3 2 5" fill="#71a45f"/></symbol>
+        <symbol id="xp-icon-music" viewBox="0 0 32 32"><use href="#xp-icon-folder"/><path d="M18 21V6l10-3v15M18 10l10-3" fill="none" stroke="#4c80c1" stroke-width="3"/><ellipse cx="15" cy="22" rx="4" ry="3" fill="#4c80c1"/><ellipse cx="25" cy="19" rx="4" ry="3" fill="#4c80c1"/></symbol>
+        <symbol id="xp-icon-computer" viewBox="0 0 32 32"><path d="M3 3h23v19H3Z" fill="#b7cadb" stroke="#69879d"/><path d="M6 6h17v12H6Z" fill="#5cace1"/><path d="M10 23h9l3 4H7Z" fill="#a1a8b2" stroke="#687780"/><path d="m19 22 11-2v9l-11 1Z" fill="#d5dce2" stroke="#6e8a9c"/></symbol>
+        <symbol id="xp-icon-control" viewBox="0 0 32 32"><rect x="3" y="4" width="25" height="24" rx="2" fill="#b7def4" stroke="#6088af"/><path d="M5 6h21v5H5Z" fill="#598cd5"/><circle cx="12" cy="19" r="5" fill="#ede9df" stroke="#7295ac"/><path d="M21 13v12m-3-9h6m-6 6h6" stroke="#668baf" stroke-width="2"/></symbol>
+        <symbol id="xp-icon-help" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#599ae2" stroke="#fff" stroke-width="2"/><text x="9" y="25" font-family="Arial" font-size="26" font-weight="bold" fill="#fff">?</text></symbol>
+        <symbol id="xp-icon-search" viewBox="0 0 32 32"><path d="m19 20 10 10" stroke="#a68d54" stroke-width="6"/><circle cx="13" cy="12" r="9" fill="#bce6fa" stroke="#3a76b9" stroke-width="3"/><path d="M7 11q0-5 6-5" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+      </svg>
+      <header class="xp-menu-header">
+        <div class="xp-menu-avatar" aria-hidden="true"><img src="assets/start-menu/frog.png" alt=""></div>
+        <strong id="xp-start-user">Reece</strong>
+      </header>
+      <div class="xp-menu-columns">
+        <div class="xp-menu-left">
+          <button class="xp-menu-app" type="button" disabled><img class="xp-menu-eyefind" src="assets/start-menu/eyefind.jpg" alt=""><span>Internet<small>Eyefind.info</small></span></button>
+          <button class="xp-menu-app" type="button" disabled><svg aria-hidden="true"><use href="#xp-icon-mail"/></svg><span>E-mail<small>insight express</small></span></button>
+          <button class="xp-menu-app" type="button" disabled><svg aria-hidden="true"><use href="#xp-icon-media"/></svg><span>Glass media player</span></button>
+          <button class="xp-all-programs" type="button" disabled>All Programs <span aria-hidden="true">▶</span></button>
+        </div>
+        <div class="xp-menu-right">
+          <button class="xp-menu-app" type="button" disabled><svg aria-hidden="true"><use href="#xp-icon-folder"/></svg><span>My Documents</span></button>
+          <button class="xp-menu-app" type="button" disabled><svg aria-hidden="true"><use href="#xp-icon-pictures"/></svg><span>My Pictures</span></button>
+          <button class="xp-menu-app" type="button" disabled><svg aria-hidden="true"><use href="#xp-icon-music"/></svg><span>My Music</span></button>
+          <button class="xp-menu-app" type="button" disabled><svg aria-hidden="true"><use href="#xp-icon-computer"/></svg><span>My Computer</span></button>
+          <hr>
+          <button class="xp-menu-app" type="button" disabled><svg aria-hidden="true"><use href="#xp-icon-control"/></svg><span>Control Panel</span></button>
+          <hr>
+          <button class="xp-menu-app" type="button" disabled><svg aria-hidden="true"><use href="#xp-icon-help"/></svg><span>Help and Support</span></button>
+          <button class="xp-menu-app" type="button" disabled><svg aria-hidden="true"><use href="#xp-icon-search"/></svg><span>Search</span></button>
+        </div>
+      </div>
+      <footer class="xp-menu-footer"><button id="xp-log-off" type="button"><span class="xp-logoff-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="10" cy="9" r="5" fill="none" stroke="white" stroke-width="3"/><path d="m13 13 11 11m-8-8-3 3m7 1-3 3" fill="none" stroke="white" stroke-width="3"/></svg></span>Log off</button></footer>
+    </aside>
     <section id="about-window" class="about-window desktop-app-window" aria-labelledby="about-window-title" hidden>
       <header class="xp-game-titlebar about-titlebar">
         <h2 id="about-window-title"><img src="assets/desktop/about-me.png" width="20" height="20" alt="">ABOUT-ME.txt - Notepad2</h2>
