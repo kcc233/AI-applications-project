@@ -1,0 +1,56 @@
+.about-window {
+  position: fixed;
+  z-index: 11;
+  left: 50%;
+  top: calc((100dvh - 34px) / 2);
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-rows: 31px 26px 32px minmax(0, 1fr) 23px;
+  width: min(700px, calc(100vw - 48px));
+  height: min(780px, calc(100dvh - 90px));
+  overflow: hidden;
+  border: 3px solid #0855d8;
+  border-top-color: #68a8ff;
+  border-radius: 7px 7px 2px 2px;
+  background: #ece9d8;
+  box-shadow: 5px 7px 20px #001d5c77;
+  color: #111;
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+}
+.about-menus, .about-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 5px;
+  border: 0;
+  border-bottom: 1px solid #b5b4a9;
+  background: #ece9d8;
+}
+.about-menus button { padding: 2px 5px; border: 0; background: transparent; color: #818178; font: 12px Tahoma, Verdana, Arial, sans-serif; }
+.about-toolbar { gap: 4px; box-shadow: inset 0 1px #fff; }
+.about-toolbar button { display: grid; place-items: center; flex: 0 0 24px; height: 24px; padding: 2px; border: 0; background: transparent; color: #93958e; font: 19px Arial, sans-serif; opacity: .65; }
+.about-window button:disabled { cursor: var(--site-cursor-arrow, default); }
+.about-tool-document { width: 12px; height: 16px; border: 1px solid #7d8e9a; background: linear-gradient(135deg, #fff, #dbe1e8); }
+.about-tool-folder { width: 17px; height: 12px; border: 1px solid #a6965f; border-radius: 2px; background: #e9d48e; transform: skew(-10deg); }
+.about-tool-save { color: #6e83a7; font-size: 23px; }
+.about-tool-divider { align-self: stretch; width: 2px; margin: 2px 3px; border-left: 1px solid #b5b4a9; border-right: 1px solid #fff; }
+.about-paper { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: start; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: #fff; scrollbar-color: #c2d4ed #f2f0e7; }
+.about-paper:focus-visible { outline: 1px solid #8aa7c5; outline-offset: -1px; }
+.about-line-numbers, .about-text { margin: 0; padding-block: 12px; font: 14px/20px "Lucida Console", "Courier New", monospace; }
+.about-line-numbers { align-self: stretch; padding-inline: 3px 8px; border-right: 1px solid #e3e1d5; background: #eeeade; color: #8b8b7d; text-align: right; user-select: none; }
+.about-text { padding-inline: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.about-statusbar { display: flex; align-items: center; min-width: 0; padding: 0 4px; border-top: 1px solid #a7a79b; background: linear-gradient(#f7f6ef, #e6e4d8); color: #49493f; font-size: 11px; }
+.about-statusbar span { padding: 0 9px; border-right: 1px solid #b8b7ae; white-space: nowrap; }
+.about-statusbar span:first-child { flex: 1; }
+@media (max-width: 500px) {
+  .about-window { width: calc(100vw - 12px); height: calc(100dvh - 60px); }
+  .about-paper { grid-template-columns: minmax(0, 1fr); }
+  .about-line-numbers { display: none; }
+  .about-line-numbers, .about-text { font-size: 12px; line-height: 19px; }
+  .about-text { padding-inline: 8px; }
+  .about-toolbar { gap: 1px; overflow: hidden; }
+  .about-toolbar button { flex-basis: 21px; }
+  .about-tool-divider { margin-inline: 1px; }
+}

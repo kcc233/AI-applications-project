@@ -7,10 +7,6 @@ const loginOptions = entrance.querySelector('.xp-options');
 const xpDesktop = document.querySelector('#xp-desktop');
 const museumShortcut = document.querySelector('#xp-museum-game');
 const portfolioShortcut = document.querySelector('#xp-portfolio');
-const aboutShortcut = document.querySelector('#xp-about-me');
-aboutShortcut.addEventListener('click', () => {
-  aboutShortcut.setAttribute('aria-pressed', 'true');
-});
 const desktopClock = document.querySelector('#xp-desktop-clock');
 const museumWindow = document.querySelector('#xp-game-window');
 const museumTask = document.querySelector('#xp-museum-task');

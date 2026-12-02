@@ -8,6 +8,7 @@
     <title>The Gallery</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="portfolio.css">
+    <link rel="stylesheet" href="about.css">
     <link rel="preload" as="image" href="assets/doe-preview/rising-smoke-frames.png">
     <link rel="preload" as="image" href="assets/moonlit/fire-breath-frames.png">
     <link rel="preload" as="image" href="assets/doe-hologram/activation.png">
@@ -24,6 +25,7 @@
     <script src="account-auth.js" defer></script>
     <script src="entrance.js" defer></script>
     <script src="portfolio.js" defer></script>
+    <script src="about.js" defer></script>
       <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/branding/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/branding/favicon-180.png">
@@ -81,7 +83,7 @@
       </div>
     </section>
     <section id="xp-desktop" class="xp-desktop" aria-label="Reece's desktop" hidden>
-      <button id="xp-about-me" class="xp-desktop-icon xp-about-shortcut" type="button" aria-pressed="false">
+      <button id="xp-about-me" class="xp-desktop-icon xp-about-shortcut" type="button" aria-pressed="false" aria-controls="about-window">
         <img src="assets/desktop/about-me.png" width="96" height="96" alt="" draggable="false">
         <span>ABOUT-ME.txt</span>
       </button>
@@ -105,8 +107,65 @@
           <img src="assets/desktop/controller.png" width="20" height="20" alt="">museum.exe
         </button>
         <button id="xp-portfolio-task" class="xp-museum-task" type="button" aria-controls="portfolio-window" hidden><img src="assets/desktop/portfolio.png" width="20" height="20" alt="">portfolio</button>
+        <button id="xp-about-task" class="xp-museum-task" type="button" aria-controls="about-window" hidden><img src="assets/desktop/about-me.png" width="20" height="20" alt="">ABOUT-ME.txt</button>
         <time id="xp-desktop-clock" class="xp-desktop-clock"></time>
       </footer>
+    </section>
+    <section id="about-window" class="about-window desktop-app-window" aria-labelledby="about-window-title" hidden>
+      <header class="xp-game-titlebar about-titlebar">
+        <h2 id="about-window-title"><img src="assets/desktop/about-me.png" width="20" height="20" alt="">ABOUT-ME.txt - Notepad2</h2>
+        <button id="about-close" class="xp-game-close" type="button" aria-label="Close ABOUT-ME.txt">×</button>
+      </header>
+      <fieldset class="about-menus" disabled aria-label="Unavailable Notepad menus">
+        <button type="button">File</button><button type="button">Edit</button><button type="button">View</button><button type="button">Settings</button><button type="button" aria-label="Help">?</button>
+      </fieldset>
+      <fieldset class="about-toolbar" disabled aria-label="Unavailable Notepad editing tools">
+        <button type="button" aria-label="New document"><span class="about-tool-document"></span></button>
+        <button type="button" aria-label="Open document"><span class="about-tool-folder"></span></button>
+        <button type="button" aria-label="Save"><span class="about-tool-save">▣</span></button>
+        <span class="about-tool-divider"></span>
+        <button type="button" aria-label="Undo">↶</button><button type="button" aria-label="Redo">↷</button>
+        <span class="about-tool-divider"></span>
+        <button type="button" aria-label="Cut">✂</button><button type="button" aria-label="Copy">▤</button><button type="button" aria-label="Paste">▣</button>
+        <span class="about-tool-divider"></span>
+        <button type="button" aria-label="Find">⌕</button><button type="button" aria-label="Zoom in">⊕</button><button type="button" aria-label="Zoom out">⊖</button><button type="button" aria-label="Font">A</button>
+      </fieldset>
+      <div class="about-paper" tabindex="0" role="region" aria-label="About Reece">
+        <pre id="about-line-numbers" class="about-line-numbers" aria-hidden="true"></pre>
+        <pre id="about-text" class="about-text">REECE CATALOGO
+
+Vancouver, BC
+
+------------------------------------------
+
+Hi, I’m Reece. I’m a student at Langara
+College. I design interfaces and build
+websites people can explore. Like this one!
+Outside of design, I enjoy snowboarding,
+playing basketball, and playing video games.
+I love how games make exploring feel fun,
+which is part of what inspired this site.
+
+
+[ EDUCATION ]
+
+Langara college
+
+Digital Media &amp; Design / 2026 - Present
+
+
+[ SKILLS ]
+
+UI/UX · Wireframing · Prototyping
+Figma · Photoshop · Illustrator
+HTML · CSS · JavaScript
+
+
+[ CONTACT ]
+
+rcatalogo01@mylangara.ca</pre>
+      </div>
+      <footer class="about-statusbar"><span>Read only</span><span id="about-line-count"></span><span>UTF-8</span><span>Plain Text</span></footer>
     </section>
     <section id="portfolio-window" class="portfolio-window desktop-app-window" aria-labelledby="portfolio-title" hidden>
       <header class="ppt-titlebar">
