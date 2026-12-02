@@ -10,6 +10,39 @@ canvas:focus-visible { outline: 3px solid #ffe092; outline-offset: -3px; }
 #plaque-labels { image-rendering: auto; }
 .gallery.is-arcade-riding #museum-foreground { z-index: 1; }
 .gallery.is-doe-world #museum-foreground { z-index: 2; }
+.controls-hud {
+  position: absolute;
+  z-index: 3;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: clamp(174px, 18vw, 210px);
+  background: transparent;
+  color: rgb(255 244 216 / .88);
+  text-shadow: 0 1px 2px #211209, 0 0 4px #211209cc;
+  font-family: Georgia, "Times New Roman", serif;
+  pointer-events: none;
+  user-select: none;
+}
+.controls-hud h2 { margin: 0 0 6px; font-size: 19px; }
+.controls-hud-row {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.controls-hud-row + .controls-hud-row { margin-top: 4px; }
+.controls-hud-row img {
+  display: block;
+  height: auto;
+  image-rendering: pixelated;
+  justify-self: center;
+  filter: drop-shadow(0 1px 2px #21120999);
+}
+.controls-hud-keys { width: 70px; }
+.controls-hud-cursor { width: 44px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .artwork-portal { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .artwork-portal:focus-visible { outline: 3px solid #ffe092; outline-offset: 4px; }

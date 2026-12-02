@@ -32,7 +32,7 @@
       <button class="enter-museum" type="button">Enter museum</button>
     </section>
     <main class="gallery" aria-label="A sunlit gallery room" inert>
-      <canvas id="room" width="790" height="510" tabindex="0" role="application" aria-describedby="controls" aria-label="A pixel-art museum room in warm afternoon sunlight. An elevated animated Whack-a-Mole arcade machine hangs beside five ornate gold frames displaying Puma Dunk, Drizzle App, HTML CSS Project, a moonlit dragon and castle, and a DOE antlered warrior above a wooden bench, with an AirPod Prototype on a marble pedestal on the left and a golden Greek bust on the right.">A sunlit gallery with an elevated Whack-a-Mole arcade machine, five framed pixel artworks, a playable character, a wooden bench, an AirPod Prototype, and a golden Greek bust.</canvas>
+      <canvas id="room" width="790" height="510" tabindex="0" role="application" aria-describedby="controls" aria-label="A pixel-art museum room in warm afternoon sunlight. An elevated animated Whack-a-Mole arcade machine hangs beside five ornate gold frames displaying Puma Dunk, Drizzle App, HTML CSS Project, a moonlit dragon and castle, and Operation D.O.E. above a wooden bench, with an AirPod Prototype on a marble pedestal on the left and a golden Greek bust on the right.">A sunlit gallery with an elevated Whack-a-Mole arcade machine, five framed pixel artworks, a playable character, a wooden bench, an AirPod Prototype, and a golden Greek bust.</canvas>
       <canvas id="plaque-labels" aria-hidden="true"></canvas>
       <canvas id="museum-foreground" aria-hidden="true"></canvas>
       <button id="doe-portal" class="artwork-portal" type="button" aria-label="View the DOE poster" aria-haspopup="dialog"></button>
@@ -54,6 +54,17 @@
       </button>
       <button id="doe-hologram" class="doe-hologram" type="button" aria-label="Walk to the DOE assembly hologram" aria-haspopup="dialog" hidden></button>
       <button id="doe-final-poster" class="doe-final-poster" type="button" aria-label="Walk to and view the final DOE poster" aria-haspopup="dialog" aria-controls="doe-preview" hidden></button>
+      <aside class="controls-hud" aria-labelledby="controls-hud-title">
+        <h2 id="controls-hud-title">Controls:</h2>
+        <div class="controls-hud-row">
+          <img class="controls-hud-keys" src="assets/controls/wasd.png" width="1448" height="1086" alt="" aria-hidden="true">
+          <span>WASD</span>
+        </div>
+        <div class="controls-hud-row">
+          <img class="controls-hud-cursor" src="assets/controls/cursor.png" width="1254" height="1254" alt="" aria-hidden="true">
+          <span>Click to move</span>
+        </div>
+      </aside>
       <p id="scene-status" class="scene-status" role="status" hidden></p>
       <p id="controls" class="sr-only">Click or tap the floor to walk. You can also use the arrow keys or W, A, S, and D. Select the DOE, Moonlit Dragon, Puma Dunk, or Drizzle App frame to open its preview. Select Whack-a-Mole to play the game, the HTML CSS Project to open SlopeStyle, or the AirPod Prototype to read its project book. Select the golden Greek statue to talk to it. Use Back to museum or Escape to return from an exhibit.</p>
     </main>

@@ -12,7 +12,7 @@ const artworks = [
   { title: 'Drizzle App', file: 'vancouver-weather.png', ratio: 854 / 1844 },
   { title: 'HTML CSS Project', file: 'snowboarder.png', ratio: 1536 / 1024 },
   { title: 'Moonlit Dragon and Castle', file: 'moonlit-dragon.png', ratio: 1672 / 941 },
-  { title: 'DOE Antlered Warrior', file: 'doe-warrior.png', ratio: 1086 / 1448 },
+  { title: 'Operation D.O.E.', file: 'doe-warrior.png', ratio: 1086 / 1448 },
 ];
 // Shuffle once per visit so the side gallery stays stable while resizing.
 const sideArtOrder = ['peaks', 'flowers', 'sail', 'vase', 'planet', 'desert'];
@@ -313,7 +313,7 @@ function plaque(centerX, y, lines, index, { width = 100, studs = true } = {}) {
 const plaqueTitles = [
   ['WHACK-A-MOLE'], ['PUMA DUNK'], ['DRIZZLE APP'],
   ['HTML CSS', 'PROJECT'], ['MOONLIT DRAGON', 'AND CASTLE'],
-  ['DOE', 'ANTLERED WARRIOR'],
+  ['Operation D.O.E.'],
 ];
 // Leave space for carved tips and plaques between rows and above the skirting.
 artworks.forEach((artwork, index) => {
@@ -518,53 +518,33 @@ paintPlaqueLabels(viewportWidth, viewportHeight);
 canvas.dispatchEvent(new CustomEvent('galleryresize'));
 }
 
-const plaqueLetters = {
-  A:'010101111101101', B:'110101110101110', C:'011100100100011',
-  D:'110101101101110', E:'111100110100111', F:'111100110100100',
-  G:'011100101101011', H:'101101111101101', I:'111010010010111',
-  J:'001001001101010', K:'101101110101101', L:'100100100100111',
-  M:'101111111101101', N:'101111111111101', O:'010101101101010',
-  P:'110101110100100', Q:'010101101111011', R:'110101110101101',
-  S:'011100010001110', T:'111010010010010', U:'101101101101111',
-  V:'101101101101010', W:'101101111111101', X:'101101010101101',
-  Y:'101101010010010', Z:'111001010100111', '-':'000000111000000',
-};
-
 function paintPlaqueLabels(viewportWidth, viewportHeight) {
   const pixelRatio = window.devicePixelRatio || 1;
   plaqueCanvas.width = Math.max(1, Math.round(viewportWidth * pixelRatio));
   plaqueCanvas.height = Math.max(1, Math.round(viewportHeight * pixelRatio));
 
   const labels = plaqueCanvas.getContext('2d');
-  labels.fillStyle = '#321a08';
+  labels.fillStyle = '#2b190b';
+  labels.textAlign = 'center';
+  labels.textBaseline = 'middle';
   const scaleX = plaqueCanvas.width / canvas.width;
   const scaleY = plaqueCanvas.height / canvas.height;
-  const cellHeight = 1.2 * scaleY;
-  const lineHeight = 8 * scaleY;
 
   for (const { x, y, width, height, lines, studs } of scene.plaques) {
-    const cellWidth = (studs ? 1.18 : 1.05) * scaleX;
-    const textHeight = 5 * cellHeight + (lines.length - 1) * lineHeight;
     const centerX = (x - scene.left + width / 2) * scaleX;
-    const textTop = (y - scene.top + height / 2) * scaleY - textHeight / 2;
-
+    const centerY = (y - scene.top + height / 2) * scaleY;
+    const availableWidth = (width - (studs ? 24 : 8)) * scaleX;
+    let fontSize = (lines.length > 1 ? 7.5 : 9.5) * scaleY;
+    const setFont = () => { labels.font = `bold ${fontSize}px Georgia, "Times New Roman", serif`; };
+    setFont();
+    const widestLine = Math.max(...lines.map(text => labels.measureText(text).width));
+    if (widestLine > availableWidth) {
+      fontSize *= availableWidth / widestLine;
+      setFont();
+    }
+    const lineHeight = fontSize * 1.15;
     lines.forEach((text, row) => {
-      const lineLeft = centerX - (text.length * 4 - 1) * cellWidth / 2;
-      const lineTop = textTop + row * lineHeight;
-      [...text].forEach((letter, column) => {
-        const bitmap = plaqueLetters[letter];
-        if (!bitmap) return;
-        for (let i = 0; i < bitmap.length; i++) {
-          if (bitmap[i] !== '1') continue;
-          const pixelX = lineLeft + (column * 4 + i % 3) * cellWidth;
-          const pixelY = lineTop + Math.floor(i / 3) * cellHeight;
-          // Align both edges to physical pixels so the scene's scaling cannot soften them.
-          const left = Math.round(pixelX);
-          const top = Math.round(pixelY);
-          labels.fillRect(left, top, Math.round(pixelX + cellWidth) - left,
-            Math.round(pixelY + cellHeight) - top);
-        }
-      });
+      labels.fillText(text, centerX, centerY + (row - (lines.length - 1) / 2) * lineHeight);
     });
   }
 }
