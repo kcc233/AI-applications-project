@@ -7,6 +7,7 @@
     <meta name="description" content="A quiet, sunlit pixel-art gallery room.">
     <title>The Gallery</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="portfolio.css">
     <link rel="preload" as="image" href="assets/doe-preview/rising-smoke-frames.png">
     <link rel="preload" as="image" href="assets/moonlit/fire-breath-frames.png">
     <link rel="preload" as="image" href="assets/doe-hologram/activation.png">
@@ -19,11 +20,17 @@
     <script src="moonlit-knight.js" defer></script>
     <script src="doe-carousel.js" defer></script>
     <script src="airpod-book.js" defer></script>
+    <script src="firebase-web-config.js" defer></script>
+    <script src="account-auth.js" defer></script>
     <script src="entrance.js" defer></script>
+    <script src="portfolio.js" defer></script>
+      <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/branding/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/branding/favicon-180.png">
   </head>
   <body>
     <section id="entrance" class="entrance" aria-label="Log on to Reece's computer">
-      <div class="xp-login" role="region" aria-labelledby="xp-login-title">
+      <div id="xp-login-panel" class="xp-login" role="region" aria-labelledby="xp-login-title">
         <h1 id="xp-login-title" class="xp-titlebar">Log on to Reece's computer</h1>
         <div class="xp-brand" aria-label="Macrosoft GlassXD Professional">
           <div class="xp-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -33,28 +40,57 @@
         <form class="xp-login-form">
           <div class="xp-login-fields">
             <label for="xp-username">User name:</label>
-            <input id="xp-username" name="username" type="text" value="Reece" autocomplete="off" spellcheck="false" autofocus>
+            <input id="xp-username" name="username" type="text" value="Reece" autocomplete="username" spellcheck="false" autofocus>
             <label for="xp-password">Password:</label>
-            <input id="xp-password" type="password" autocomplete="off">
+            <input id="xp-password" type="password" autocomplete="current-password">
             <label for="xp-computer" class="xp-extra" hidden>Log on to:</label>
             <select id="xp-computer" class="xp-extra" hidden><option>Reece's computer</option></select>
           </div>
+          <p id="xp-login-message" class="xp-auth-message" role="status" aria-live="polite"></p>
           <div class="xp-actions">
             <span class="xp-language" aria-label="Language: English">EN</span>
             <button class="xp-ok" type="submit">OK</button>
             <button type="reset">Cancel</button>
             <button class="xp-options" type="button" aria-expanded="false" aria-controls="xp-computer">Options &gt;&gt;</button>
+            <button id="xp-signup-open" class="xp-signup-button" type="button" aria-controls="xp-signup-panel">Sign up</button>
+          </div>
+        </form>
+      </div>
+      <div id="xp-signup-panel" class="xp-login xp-signup" role="region" aria-labelledby="xp-signup-title" hidden>
+        <h2 id="xp-signup-title" class="xp-titlebar">Create an account on Reece's computer</h2>
+        <div class="xp-brand" aria-label="Macrosoft GlassXD Professional">
+          <div class="xp-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="xp-wordmark" aria-hidden="true"><em>Macrosoft</em>Glass<span>XD</span><small>Professional</small></div>
+          <span class="xp-brand-company" aria-hidden="true">Macrosoft</span>
+        </div>
+        <form id="xp-signup-form" class="xp-login-form">
+          <div class="xp-login-fields xp-signup-fields">
+            <label for="xp-signup-email">Email address:</label>
+            <input id="xp-signup-email" name="email" type="email" autocomplete="email" required spellcheck="false">
+            <label for="xp-signup-password">Password:</label>
+            <input id="xp-signup-password" name="password" type="password" autocomplete="new-password" minlength="6" required aria-describedby="xp-signup-message">
+            <label for="xp-signup-confirm">Confirm password:</label>
+            <input id="xp-signup-confirm" name="confirm-password" type="password" autocomplete="new-password" minlength="6" required>
+          </div>
+          <p id="xp-signup-message" class="xp-auth-message" role="status" aria-live="polite"></p>
+          <div class="xp-actions">
+            <button id="xp-signup-submit" class="xp-ok" type="submit">Create account</button>
+            <button id="xp-signup-back" type="button">Back to login</button>
           </div>
         </form>
       </div>
     </section>
     <section id="xp-desktop" class="xp-desktop" aria-label="Reece's desktop" hidden>
+      <button id="xp-about-me" class="xp-desktop-icon xp-about-shortcut" type="button" aria-pressed="false">
+        <img src="assets/desktop/about-me.png" width="96" height="96" alt="" draggable="false">
+        <span>ABOUT-ME.txt</span>
+      </button>
       <div class="xp-desktop-icons" aria-label="Desktop applications">
         <button id="xp-museum-game" class="xp-desktop-icon" type="button">
           <img src="assets/desktop/controller.png" width="96" height="96" alt="" draggable="false">
           <span>museumgame.exe</span>
         </button>
-        <button id="xp-portfolio" class="xp-desktop-icon" type="button" aria-pressed="false">
+        <button id="xp-portfolio" class="xp-desktop-icon" type="button" aria-pressed="false" aria-controls="portfolio-window">
           <img src="assets/desktop/portfolio.png" width="96" height="96" alt="" draggable="false">
           <span>portfolio</span>
         </button>
@@ -68,10 +104,59 @@
         <button id="xp-museum-task" class="xp-museum-task" type="button" aria-controls="xp-game-window" aria-label="Focus museum.exe" hidden>
           <img src="assets/desktop/controller.png" width="20" height="20" alt="">museum.exe
         </button>
+        <button id="xp-portfolio-task" class="xp-museum-task" type="button" aria-controls="portfolio-window" hidden><img src="assets/desktop/portfolio.png" width="20" height="20" alt="">portfolio</button>
         <time id="xp-desktop-clock" class="xp-desktop-clock"></time>
       </footer>
     </section>
-    <section id="xp-game-window" class="xp-game-window" aria-labelledby="xp-game-title" hidden>
+    <section id="portfolio-window" class="portfolio-window desktop-app-window" aria-labelledby="portfolio-title" hidden>
+      <header class="ppt-titlebar">
+        <span class="ppt-app-icon" aria-hidden="true">P</span>
+        <div class="ppt-quick-tools" aria-label="Unavailable quick access controls"><button type="button" disabled aria-label="Save">▣</button><button type="button" disabled aria-label="Undo">↶</button><button type="button" disabled aria-label="Redo">↷</button></div>
+        <h2 id="portfolio-title">Portfolio - PowerPoint</h2>
+        <button id="portfolio-fullscreen" class="ppt-fullscreen" type="button" aria-pressed="false">⛶ Fullscreen</button>
+        <button id="portfolio-close" class="xp-game-close" type="button" aria-label="Close portfolio">×</button>
+      </header>
+      <fieldset class="ppt-editor-controls" disabled aria-label="Decorative editing controls, unavailable">
+        <div class="ppt-tabs">
+          <button class="ppt-file" type="button">File</button><button type="button">Home</button><button type="button">Insert</button><button class="ppt-design-tab" type="button">Design</button><button type="button">Transitions</button><button type="button">Animations</button><button type="button">Slide Show</button><button type="button">Review</button><button type="button">View</button>
+        </div>
+        <div class="ppt-ribbon">
+          <div class="ppt-ribbon-group ppt-page-setup"><div class="ppt-ribbon-tools"><button type="button"><span class="ppt-page-symbol">▤</span>Page<br>Setup</button><button type="button"><span class="ppt-page-symbol">▱</span>Slide<br>Orientation</button></div><small>Page Setup</small></div>
+          <div class="ppt-ribbon-group ppt-themes"><div class="ppt-theme-swatches"><button type="button" class="ppt-theme theme-office">Aa</button><button type="button" class="ppt-theme theme-paper">Aa</button><button type="button" class="ppt-theme theme-warm">Aa</button><button type="button" class="ppt-theme theme-blue">Aa</button><button type="button" class="ppt-theme theme-dark">Aa</button><button type="button" class="ppt-theme theme-lined">Aa</button></div><small>Themes</small></div>
+          <div class="ppt-ribbon-group ppt-theme-options"><button type="button">▦ Colors ▾</button><button type="button">A Fonts ▾</button><button type="button">◈ Effects ▾</button><small>Theme Options</small></div>
+          <div class="ppt-ribbon-group ppt-background"><button type="button">▧ Background Styles ▾</button><button type="button">Hide Background Graphics</button><small>Background</small></div>
+        </div>
+      </fieldset>
+      <div class="ppt-workspace">
+        <nav class="ppt-slide-sidebar" aria-label="Portfolio slides">
+          <div class="ppt-sidebar-tabs" aria-hidden="true"><span>Slides</span><span>Outline</span></div>
+          <ol>
+              <li><button type="button" class="ppt-slide-thumb" data-slide="0" data-src="assets/portfolio/best-buy-gameboy.png" data-title="Best Buy — High score, low prices" aria-label="Slide 1: Best Buy — High score, low prices" aria-pressed="true"><span class="ppt-slide-number">1</span><span class="ppt-thumbnail-paper"><img src="assets/portfolio/best-buy-gameboy.png" alt="" loading="lazy" draggable="false"></span></button></li>
+              <li><button type="button" class="ppt-slide-thumb" data-slide="1" data-src="assets/doe-preview/poster.png" data-title="Operation D.O.E." aria-label="Slide 2: Operation D.O.E." aria-pressed="false"><span class="ppt-slide-number">2</span><span class="ppt-thumbnail-paper"><img src="assets/doe-preview/poster.png" alt="" loading="lazy" draggable="false"></span></button></li>
+              <li><button type="button" class="ppt-slide-thumb" data-slide="2" data-src="assets/portfolio/best-buy-tech-deal.png" data-title="Best Buy — Land a tech deal" aria-label="Slide 3: Best Buy — Land a tech deal" aria-pressed="false"><span class="ppt-slide-number">3</span><span class="ppt-thumbnail-paper"><img src="assets/portfolio/best-buy-tech-deal.png" alt="" loading="lazy" draggable="false"></span></button></li>
+              <li><button type="button" class="ppt-slide-thumb" data-slide="3" data-src="assets/portfolio/best-buy-prices-drop.png" data-title="Best Buy — Tech takes off, prices drop" aria-label="Slide 4: Best Buy — Tech takes off, prices drop" aria-pressed="false"><span class="ppt-slide-number">4</span><span class="ppt-thumbnail-paper"><img src="assets/portfolio/best-buy-prices-drop.png" alt="" loading="lazy" draggable="false"></span></button></li>
+              <li><button type="button" class="ppt-slide-thumb" data-slide="4" data-src="assets/moonlit/artwork.png" data-title="Moonlit Dragon and Castle" aria-label="Slide 5: Moonlit Dragon and Castle" aria-pressed="false"><span class="ppt-slide-number">5</span><span class="ppt-thumbnail-paper"><img src="assets/moonlit/artwork.png" alt="" loading="lazy" draggable="false"></span></button></li>
+              <li><button type="button" class="ppt-slide-thumb" data-slide="5" data-src="assets/portfolio/personal-branding.png" data-title="Personal branding logo" aria-label="Slide 6: Personal branding logo" aria-pressed="false"><span class="ppt-slide-number">6</span><span class="ppt-thumbnail-paper"><img src="assets/portfolio/personal-branding.png" alt="" loading="lazy" draggable="false"></span></button></li>
+              <li><button type="button" class="ppt-slide-thumb" data-slide="6" data-src="assets/portfolio/logo-variants.png" data-title="Logo design color variants" aria-label="Slide 7: Logo design color variants" aria-pressed="false"><span class="ppt-slide-number">7</span><span class="ppt-thumbnail-paper"><img src="assets/portfolio/logo-variants.png" alt="" loading="lazy" draggable="false"></span></button></li>
+              <li><button type="button" class="ppt-slide-thumb" data-slide="7" data-src="assets/portfolio/puma-forever-faster.png" data-title="Puma — Forever. Faster." aria-label="Slide 8: Puma — Forever. Faster." aria-pressed="false"><span class="ppt-slide-number">8</span><span class="ppt-thumbnail-paper"><img src="assets/portfolio/puma-forever-faster.png" alt="" loading="lazy" draggable="false"></span></button></li>
+              <li><button type="button" class="ppt-slide-thumb" data-slide="8" data-src="assets/portfolio/whack-a-mole-game.png" data-title="Whack-a-Mole game" aria-label="Slide 9: Whack-a-Mole game" aria-pressed="false"><span class="ppt-slide-number">9</span><span class="ppt-thumbnail-paper"><img src="assets/portfolio/whack-a-mole-game.png" alt="" loading="lazy" draggable="false"></span></button></li>
+              <li><button type="button" class="ppt-slide-thumb" data-slide="9" data-src="assets/portfolio/drizzle-app-screens.png" data-title="Drizzle — Today, Forecast, and Map" aria-label="Slide 10: Drizzle — Today, Forecast, and Map" aria-pressed="false"><span class="ppt-slide-number">10</span><span class="ppt-thumbnail-paper"><img src="assets/portfolio/drizzle-app-screens.png" alt="" loading="lazy" draggable="false"></span></button></li>
+          </ol>
+        </nav>
+        <div class="ppt-main-pane">
+          <div class="ppt-slide-stage" role="region" aria-label="Selected portfolio slide" tabindex="0">
+            <img id="portfolio-slide-image" src="assets/portfolio/best-buy-gameboy.png" alt="Best Buy campaign poster: High score, low prices. Only at Best Buy, with a classic Game Boy and falling price tags." draggable="false">
+          </div>
+          <div class="ppt-notes" aria-disabled="true">Click to add notes</div>
+        </div>
+      </div>
+      <footer class="ppt-statusbar">
+        <span id="portfolio-slide-count" role="status" aria-live="polite">Slide 1 of 10</span>
+        <span class="ppt-office-theme" aria-hidden="true">“Office Theme”</span>
+        <div class="ppt-status-tools" aria-label="Unavailable view and zoom controls"><button disabled type="button" aria-label="Normal view">▣</button><button disabled type="button" aria-label="Slide sorter">▦</button><span>100%</span><button disabled type="button" aria-label="Zoom out">−</button><span class="ppt-zoom-track"></span><button disabled type="button" aria-label="Zoom in">+</button></div>
+      </footer>
+    </section>
+    <section id="xp-game-window" class="xp-game-window desktop-app-window" aria-labelledby="xp-game-title" hidden>
       <header class="xp-game-titlebar">
         <h2 id="xp-game-title"><img src="assets/desktop/controller.png" width="22" height="22" alt="">museum.exe</h2>
         <button id="xp-game-close" class="xp-game-close" type="button" aria-label="Close museum.exe">×</button>
