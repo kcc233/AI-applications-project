@@ -128,7 +128,7 @@ h2 {
   box-shadow: #791109;
   grid-column: 1 / -1;
   justify-self: center;
-  cursor: pointer;
+  cursor: var(--site-cursor-hand, pointer);
 
 }
 
@@ -192,7 +192,7 @@ h2 {
   box-shadow: none;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: var(--site-cursor-hand, pointer);
 }
 
 #box img {

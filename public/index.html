@@ -11,6 +11,7 @@
     <link rel="preload" as="image" href="assets/moonlit/fire-breath-frames.png">
     <link rel="preload" as="image" href="assets/doe-hologram/activation.png">
     <link rel="preload" as="image" href="assets/drizzle/phone-lock.png" fetchpriority="low">
+    <script src="cursors.js" defer></script>
     <script src="room.js" defer></script>
     <script src="doe-scene.js" defer></script>
     <script src="character.js" defer></script>
@@ -21,16 +22,60 @@
     <script src="entrance.js" defer></script>
   </head>
   <body>
-    <section id="entrance" class="entrance" aria-label="Museum entrance">
-      <div class="entrance-viewport" aria-hidden="true">
-        <div class="entrance-art">
-          <div class="curator-window">
-            <img class="curator-sprite" src="assets/characters/Museum employee pixel sprite.png" width="1086" height="1448" alt="">
-          </div>
+    <section id="entrance" class="entrance" aria-label="Log on to Reece's computer">
+      <div class="xp-login" role="region" aria-labelledby="xp-login-title">
+        <h1 id="xp-login-title" class="xp-titlebar">Log on to Reece's computer</h1>
+        <div class="xp-brand" aria-label="Macrosoft GlassXD Professional">
+          <div class="xp-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="xp-wordmark" aria-hidden="true"><em>Macrosoft</em>Glass<span>XD</span><small>Professional</small></div>
+          <span class="xp-brand-company" aria-hidden="true">Macrosoft</span>
         </div>
+        <form class="xp-login-form">
+          <div class="xp-login-fields">
+            <label for="xp-username">User name:</label>
+            <input id="xp-username" name="username" type="text" value="Reece" autocomplete="off" spellcheck="false" autofocus>
+            <label for="xp-password">Password:</label>
+            <input id="xp-password" type="password" autocomplete="off">
+            <label for="xp-computer" class="xp-extra" hidden>Log on to:</label>
+            <select id="xp-computer" class="xp-extra" hidden><option>Reece's computer</option></select>
+          </div>
+          <div class="xp-actions">
+            <span class="xp-language" aria-label="Language: English">EN</span>
+            <button class="xp-ok" type="submit">OK</button>
+            <button type="reset">Cancel</button>
+            <button class="xp-options" type="button" aria-expanded="false" aria-controls="xp-computer">Options &gt;&gt;</button>
+          </div>
+        </form>
       </div>
-      <button class="enter-museum" type="button">Enter museum</button>
     </section>
+    <section id="xp-desktop" class="xp-desktop" aria-label="Reece's desktop" hidden>
+      <div class="xp-desktop-icons" aria-label="Desktop applications">
+        <button id="xp-museum-game" class="xp-desktop-icon" type="button">
+          <img src="assets/desktop/controller.png" width="96" height="96" alt="" draggable="false">
+          <span>museumgame.exe</span>
+        </button>
+        <button id="xp-portfolio" class="xp-desktop-icon" type="button" aria-pressed="false">
+          <img src="assets/desktop/portfolio.png" width="96" height="96" alt="" draggable="false">
+          <span>portfolio</span>
+        </button>
+      </div>
+      <footer class="xp-taskbar" aria-label="Desktop taskbar">
+        <span class="xp-start" aria-hidden="true">
+          <span class="xp-flag xp-start-flag"><i></i><i></i><i></i><i></i></span>
+          start
+        </span>
+        <span class="xp-taskbar-user">Reece's computer</span>
+        <button id="xp-museum-task" class="xp-museum-task" type="button" aria-controls="xp-game-window" aria-label="Focus museum.exe" hidden>
+          <img src="assets/desktop/controller.png" width="20" height="20" alt="">museum.exe
+        </button>
+        <time id="xp-desktop-clock" class="xp-desktop-clock"></time>
+      </footer>
+    </section>
+    <section id="xp-game-window" class="xp-game-window" aria-labelledby="xp-game-title" hidden>
+      <header class="xp-game-titlebar">
+        <h2 id="xp-game-title"><img src="assets/desktop/controller.png" width="22" height="22" alt="">museum.exe</h2>
+        <button id="xp-game-close" class="xp-game-close" type="button" aria-label="Close museum.exe">×</button>
+      </header>
     <main class="gallery" aria-label="A sunlit gallery room" inert>
       <canvas id="room" width="790" height="510" tabindex="0" role="application" aria-describedby="controls" aria-label="A pixel-art museum room in warm afternoon sunlight. An elevated animated Whack-a-Mole arcade machine hangs beside five ornate gold frames displaying Puma Dunk, Drizzle App, HTML CSS Project, a moonlit dragon and castle, and Operation D.O.E. above a wooden bench, with an AirPod Prototype on a marble pedestal on the left and a golden Greek bust on the right.">A sunlit gallery with an elevated Whack-a-Mole arcade machine, five framed pixel artworks, a playable character, a wooden bench, an AirPod Prototype, and a golden Greek bust.</canvas>
       <canvas id="plaque-labels" aria-hidden="true"></canvas>
@@ -67,65 +112,42 @@
       </aside>
       <p id="scene-status" class="scene-status" role="status" hidden></p>
       <p id="controls" class="sr-only">Click or tap the floor to walk. You can also use the arrow keys or W, A, S, and D. Select the DOE, Moonlit Dragon, Puma Dunk, or Drizzle App frame to open its preview. Select Whack-a-Mole to play the game, the HTML CSS Project to open SlopeStyle, or the AirPod Prototype to read its project book. Select the golden Greek statue to talk to it. Use Back to museum or Escape to return from an exhibit.</p>
-    </main>
     <div id="doe-smoke" class="doe-smoke" aria-hidden="true" hidden>
     </div>
-    <dialog id="statue-chat" class="statue-chat" aria-label="Greek statue dialogue" aria-describedby="statue-message">
-      <div class="statue-portrait" aria-hidden="true"></div>
-      <div class="statue-conversation">
-        <div class="statue-bubble">
-          <p>
-            <span id="statue-message" class="sr-only" aria-live="polite">Hey! are you lost? Just click on any piece of Reece's projects with the gold plaque!</span>
-            <span aria-hidden="true"><span class="statue-typed-text"></span><span class="statue-untyped-text"></span></span>
-          </p>
-          <form method="dialog">
-            <button class="statue-chat-close" type="submit" aria-label="Close dialogue" autofocus></button>
-          </form>
+    <dialog id="moonlit-world" class="moonlit-world" aria-label="Moonlit Castle balcony">
+      <div class="moonlit-balcony" tabindex="0" aria-describedby="moonlit-controls" autofocus>
+        <div class="moonlit-balcony-view">
+          <img src="assets/moonlit/balcony.png" width="1672" height="941" alt="A torchlit stone balcony looks out on a starry sky and cloud-covered mountains.">
+          <span class="moonlit-dragon" role="img" aria-label="A blue dragon flying above the sword"></span>
+          <span class="moonlit-flame moonlit-flame-left" aria-hidden="true"></span>
+          <span class="moonlit-flame moonlit-flame-right" aria-hidden="true"></span>
         </div>
-        <div class="statue-choices" role="group" aria-label="Questions for the statue" inert>
-          <button type="button" data-reply="He made the projects. I give the tours. We were supposed to split the work, but I haven’t had a day off since I was carved.">Reece? Who’s that?</button>
-          <button type="button" data-reply="It’ll show you a better look at the piece. If you see an ‘Enter World’ button, go ahead and try it! You can always come back to the museum.">What happens when I click a plaque?</button>
-          <button type="button" data-reply="Reece said he wanted to take Whack-a-Mole to the next level. Maintenance took him literally. Step onto the carpet lift and find out for yourself.">Why is there an arcade machine up there??</button>
-          <button type="button" data-reply="Look around for ‘Early Iterations.’ That’s where you’ll find rough drafts and ideas that changed along the way. I’d show you my early sketches, but I was carved before anyone thought to save a backup.">Can I see how the projects were made?</button>
-          <button type="button" data-reply="Of course! I was asked to greet visitors. Walking them around was a bit of a stretch.">Wait… you can talk?</button>
-          <button type="button" data-farewell data-reply="Enjoy the museum! If you need me, I’ll be right here. Occupational hazard.">Thanks. I’ll look around.</button>
+        <canvas id="moonlit-floor" width="1672" height="256" aria-hidden="true"></canvas>
+        <img class="moonlit-carpet" src="assets/moonlit/balcony-carpet.png" width="2172" height="724" alt="">
+        <img class="moonlit-furnishing moonlit-lion-banner" src="assets/moonlit/lion-banner.png" width="1024" height="1536" alt="">
+        <div class="moonlit-furnishing moonlit-ground-prop moonlit-supply-chest">
+          <img src="assets/moonlit/supply-chest.png" width="1536" height="1024" alt="">
         </div>
+        <div class="moonlit-furnishing moonlit-ground-prop moonlit-map-table">
+          <img src="assets/moonlit/mapmakers-table.png" width="1961" height="802" alt="">
+        </div>
+        <div class="moonlit-furnishing moonlit-ground-prop moonlit-ivy-planter">
+          <img src="assets/moonlit/ivy-planter.png" width="1536" height="1024" alt="">
+        </div>
+        <button class="moonlit-scraps" type="button" aria-label="Walk to the scattered papers and view the castle reference assets" aria-haspopup="dialog">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </button>
+        <div class="moonlit-prop moonlit-sketchbook" role="img" aria-label="Open castle sketchbook on a stone lectern">
+          <span class="moonlit-prop-glow" aria-hidden="true"></span>
+        </div>
+        <button class="moonlit-prop moonlit-easel" type="button" aria-label="Walk to the painting stand and view the parchment photos" aria-haspopup="dialog">
+          <span class="moonlit-prop-glow" aria-hidden="true"></span>
+        </button>
+        <canvas id="moonlit-knight" width="1672" height="1197" aria-hidden="true"></canvas>
       </div>
-    </dialog>
-    <dialog id="doe-preview" class="doe-preview" aria-label="DOE poster preview">
-      <button id="doe-preview-close" class="doe-preview-close" type="button" aria-label="Close DOE poster" autofocus><span aria-hidden="true"></span></button>
-      <div id="doe-poster-hover" class="doe-poster-hover">
-        <img class="doe-preview-poster" src="assets/doe-preview/poster.png" width="1296" height="1728" alt="DOE poster featuring the antlered warrior in green armor against a dark red background.">
-      </div>
-      <button id="doe-enter-world" class="doe-enter-world" type="button" aria-label="Enter DOE world">
-        <img src="assets/doe-preview/enter-world.png" width="2172" height="724" alt="">
-      </button>
-    </dialog>
-    <dialog id="moonlit-preview" class="doe-preview moonlit-preview" aria-label="Moonlit Dragon and Castle preview">
-      <button id="moonlit-preview-close" class="doe-preview-close" type="button" aria-label="Close Moonlit Dragon and Castle preview" autofocus><span aria-hidden="true"></span></button>
-      <div id="moonlit-artwork-hover" class="doe-poster-hover">
-        <img class="doe-preview-poster" src="assets/moonlit/artwork.png" width="1920" height="1080" alt="A dragon and a sword overlook a castle in the clouds beneath a full moon.">
-      </div>
-      <button id="moonlit-enter-world" class="doe-enter-world" type="button" aria-label="Enter Moonlit Castle world" aria-haspopup="dialog">
-        <img src="assets/moonlit/enter-world.png" width="2172" height="724" alt="">
-      </button>
-    </dialog>
-    <dialog id="puma-preview" class="doe-preview puma-preview" aria-label="Puma Dunk poster preview">
-      <form method="dialog">
-        <button class="doe-preview-close" type="submit" aria-label="Close Puma Dunk preview" autofocus><span aria-hidden="true"></span></button>
-      </form>
-      <div class="doe-poster-hover">
-        <img class="doe-preview-poster" src="assets/artworks/puma-dunk-poster.png" width="1920" height="1080" alt="Puma Dunk poster with a basketball player mid-dunk and the words Forever. Faster.">
-      </div>
-    </dialog>
-    <dialog id="drizzle-preview" class="doe-preview drizzle-preview" aria-label="Drizzle App preview">
-      <button class="doe-preview-close" type="button" aria-label="Close Drizzle App preview" autofocus><span aria-hidden="true"></span></button>
-      <div class="doe-poster-hover">
-        <img class="doe-preview-poster" src="assets/drizzle/app-preview.png" width="398" height="858" alt="Drizzle weather app showing snow at Mount Seymour in Vancouver.">
-      </div>
-      <button id="drizzle-enter-world" class="doe-enter-world" type="button" aria-label="Enter Drizzle world" aria-haspopup="dialog">
-        <img src="assets/drizzle/enter-world.png" width="2172" height="724" alt="">
-      </button>
+      <p id="moonlit-controls" class="sr-only">Click or tap the balcony floor or use the arrow keys or W, A, S, and D to move the knight. Select the painting stand to view the parchment photos, or select the scattered papers to view the reference assets. Press Escape to return to the museum.</p>
+      <button id="moonlit-world-back" class="back-button" type="button">Back to museum</button>
     </dialog>
     <dialog id="drizzle-world" class="drizzle-world" aria-label="Drizzle train car">
       <div class="drizzle-train" tabindex="0" aria-describedby="drizzle-controls" autofocus>
@@ -141,7 +163,6 @@
       <button class="drizzle-open-phone" type="button" aria-haspopup="dialog" aria-controls="drizzle-phone">
         <img src="assets/drizzle/open-phone.png" width="2172" height="724" alt="Open phone">
       </button>
-    </dialog>
     <dialog id="drizzle-phone" class="doe-preview drizzle-phone" aria-label="Drizzle phone">
       <button class="doe-preview-close" type="button" aria-label="Close phone"><span aria-hidden="true"></span></button>
       <div class="drizzle-phone-handset">
@@ -190,6 +211,72 @@
         </div>
       </div>
     </dialog>
+    </dialog>
+    <div id="statue-dialog-layer" class="statue-dialog-layer" hidden>
+    <dialog id="statue-chat" class="statue-chat" aria-label="Greek statue dialogue" aria-describedby="statue-message">
+      <div class="statue-portrait" aria-hidden="true"></div>
+      <div class="statue-conversation">
+        <div class="statue-bubble">
+          <p>
+            <span id="statue-message" class="sr-only" aria-live="polite">Hey! are you lost? Just click on any piece of Reece's projects with the gold plaque!</span>
+            <span aria-hidden="true"><span class="statue-typed-text"></span><span class="statue-untyped-text"></span></span>
+          </p>
+          <form method="dialog">
+            <button class="statue-chat-close" type="submit" aria-label="Close dialogue" autofocus></button>
+          </form>
+        </div>
+        <div class="statue-choices" role="group" aria-label="Questions for the statue" inert>
+          <button type="button" data-reply="He made the projects. I give the tours. We were supposed to split the work, but I haven’t had a day off since I was carved.">Reece? Who’s that?</button>
+          <button type="button" data-reply="It’ll show you a better look at the piece. If you see an ‘Enter World’ button, go ahead and try it! You can always come back to the museum.">What happens when I click a plaque?</button>
+          <button type="button" data-reply="Reece said he wanted to take Whack-a-Mole to the next level. Maintenance took him literally. Step onto the carpet lift and find out for yourself.">Why is there an arcade machine up there??</button>
+          <button type="button" data-reply="Look around for ‘Early Iterations.’ That’s where you’ll find rough drafts and ideas that changed along the way. I’d show you my early sketches, but I was carved before anyone thought to save a backup.">Can I see how the projects were made?</button>
+          <button type="button" data-reply="Of course! I was asked to greet visitors. Walking them around was a bit of a stretch.">Wait… you can talk?</button>
+          <button type="button" data-farewell data-reply="Enjoy the museum! If you need me, I’ll be right here. Occupational hazard.">Thanks. I’ll look around.</button>
+        </div>
+      </div>
+    </dialog>
+    </div>
+    </main>
+    </section>
+
+
+    <dialog id="doe-preview" class="doe-preview" aria-label="DOE poster preview">
+      <button id="doe-preview-close" class="doe-preview-close" type="button" aria-label="Close DOE poster" autofocus><span aria-hidden="true"></span></button>
+      <div id="doe-poster-hover" class="doe-poster-hover">
+        <img class="doe-preview-poster" src="assets/doe-preview/poster.png" width="1296" height="1728" alt="DOE poster featuring the antlered warrior in green armor against a dark red background.">
+      </div>
+      <button id="doe-enter-world" class="doe-enter-world" type="button" aria-label="Enter DOE world">
+        <img src="assets/doe-preview/enter-world.png" width="2172" height="724" alt="">
+      </button>
+    </dialog>
+    <dialog id="moonlit-preview" class="doe-preview moonlit-preview" aria-label="Moonlit Dragon and Castle preview">
+      <button id="moonlit-preview-close" class="doe-preview-close" type="button" aria-label="Close Moonlit Dragon and Castle preview" autofocus><span aria-hidden="true"></span></button>
+      <div id="moonlit-artwork-hover" class="doe-poster-hover">
+        <img class="doe-preview-poster" src="assets/moonlit/artwork.png" width="1920" height="1080" alt="A dragon and a sword overlook a castle in the clouds beneath a full moon.">
+      </div>
+      <button id="moonlit-enter-world" class="doe-enter-world" type="button" aria-label="Enter Moonlit Castle world" aria-haspopup="dialog">
+        <img src="assets/moonlit/enter-world.png" width="2172" height="724" alt="">
+      </button>
+    </dialog>
+    <dialog id="puma-preview" class="doe-preview puma-preview" aria-label="Puma Dunk poster preview">
+      <form method="dialog">
+        <button class="doe-preview-close" type="submit" aria-label="Close Puma Dunk preview" autofocus><span aria-hidden="true"></span></button>
+      </form>
+      <div class="doe-poster-hover">
+        <img class="doe-preview-poster" src="assets/artworks/puma-dunk-poster.png" width="1920" height="1080" alt="Puma Dunk poster with a basketball player mid-dunk and the words Forever. Faster.">
+      </div>
+    </dialog>
+    <dialog id="drizzle-preview" class="doe-preview drizzle-preview" aria-label="Drizzle App preview">
+      <button class="doe-preview-close" type="button" aria-label="Close Drizzle App preview" autofocus><span aria-hidden="true"></span></button>
+      <div class="doe-poster-hover">
+        <img class="doe-preview-poster" src="assets/drizzle/app-preview.png" width="398" height="858" alt="Drizzle weather app showing snow at Mount Seymour in Vancouver.">
+      </div>
+      <button id="drizzle-enter-world" class="doe-enter-world" type="button" aria-label="Enter Drizzle world" aria-haspopup="dialog">
+        <img src="assets/drizzle/enter-world.png" width="2172" height="724" alt="">
+      </button>
+    </dialog>
+
+
     <dialog id="whack-preview" class="doe-preview whack-preview" aria-label="Whack-a-Mole game">
       <button class="doe-preview-close" type="button" aria-label="Close Whack-a-Mole" autofocus><span aria-hidden="true"></span></button>
       <iframe title="Play Whack-a-Mole"></iframe>
@@ -198,41 +285,7 @@
       <button class="doe-preview-close" type="button" aria-label="Close SlopeStyle" autofocus><span aria-hidden="true"></span></button>
       <iframe title="SlopeStyle magazine website"></iframe>
     </dialog>
-    <dialog id="moonlit-world" class="moonlit-world" aria-label="Moonlit Castle balcony">
-      <div class="moonlit-balcony" tabindex="0" aria-describedby="moonlit-controls" autofocus>
-        <div class="moonlit-balcony-view">
-          <img src="assets/moonlit/balcony.png" width="1672" height="941" alt="A torchlit stone balcony looks out on a starry sky and cloud-covered mountains.">
-          <span class="moonlit-dragon" role="img" aria-label="A blue dragon flying above the sword"></span>
-          <span class="moonlit-flame moonlit-flame-left" aria-hidden="true"></span>
-          <span class="moonlit-flame moonlit-flame-right" aria-hidden="true"></span>
-        </div>
-        <canvas id="moonlit-floor" width="1672" height="256" aria-hidden="true"></canvas>
-        <img class="moonlit-carpet" src="assets/moonlit/balcony-carpet.png" width="2172" height="724" alt="">
-        <img class="moonlit-furnishing moonlit-lion-banner" src="assets/moonlit/lion-banner.png" width="1024" height="1536" alt="">
-        <div class="moonlit-furnishing moonlit-ground-prop moonlit-supply-chest">
-          <img src="assets/moonlit/supply-chest.png" width="1536" height="1024" alt="">
-        </div>
-        <div class="moonlit-furnishing moonlit-ground-prop moonlit-map-table">
-          <img src="assets/moonlit/mapmakers-table.png" width="1961" height="802" alt="">
-        </div>
-        <div class="moonlit-furnishing moonlit-ground-prop moonlit-ivy-planter">
-          <img src="assets/moonlit/ivy-planter.png" width="1536" height="1024" alt="">
-        </div>
-        <button class="moonlit-scraps" type="button" aria-label="Walk to the scattered papers and view the castle reference assets" aria-haspopup="dialog">
-          <span></span><span></span><span></span>
-          <span></span><span></span><span></span>
-        </button>
-        <div class="moonlit-prop moonlit-sketchbook" role="img" aria-label="Open castle sketchbook on a stone lectern">
-          <span class="moonlit-prop-glow" aria-hidden="true"></span>
-        </div>
-        <button class="moonlit-prop moonlit-easel" type="button" aria-label="Walk to the painting stand and view the parchment photos" aria-haspopup="dialog">
-          <span class="moonlit-prop-glow" aria-hidden="true"></span>
-        </button>
-        <canvas id="moonlit-knight" width="1672" height="1197" aria-hidden="true"></canvas>
-      </div>
-      <p id="moonlit-controls" class="sr-only">Click or tap the balcony floor or use the arrow keys or W, A, S, and D to move the knight. Select the painting stand to view the parchment photos, or select the scattered papers to view the reference assets. Press Escape to return to the museum.</p>
-      <button id="moonlit-world-back" class="back-button" type="button">Back to museum</button>
-    </dialog>
+
     <dialog id="moonlit-photo-preview" class="doe-preview moonlit-photo-preview" aria-label="Castle parchment photos" data-carousel>
       <button class="doe-preview-close" type="button" aria-label="Close parchment photos" autofocus><span aria-hidden="true"></span></button>
       <img class="moonlit-assets-sign" src="assets/moonlit/references/early-iterations-sign.png" width="2172" height="724" alt="Early Iterations">

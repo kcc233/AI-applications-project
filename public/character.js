@@ -23,6 +23,7 @@ let exhibitWalk = null;
 let arcadeLift = null;
 let arcadeLiftAssets = null;
 let arcadeLiftLoading;
+let museumWindowEpoch = 0;
 let animationFrame = 0;
 let lastTime = 0;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -303,9 +304,28 @@ canvas.addEventListener('galleryresize', () => {
   }
 });
 
+canvas.addEventListener('museumwindowclose', () => {
+  for (const world of ['doe', 'moonlit', 'drizzle']) setWorldTransitionCursor(world, false);
+  museumWindowEpoch += 1;
+  if (moonlitWorld.open) moonlitWorld.close();
+  if (statueChat.open) statueChat.close();
+  cancelAnimationFrame(animationFrame);
+  animationFrame = 0;
+  lastTime = 0;
+  route = [];
+  exhibitWalk = null;
+  player.walkTime = 0;
+  if (arcadeLift) {
+    arcadeLift.cancelled = true;
+    releaseArcadeLift();
+  }
+});
+
 const doePortal = document.querySelector('#doe-portal');
 const statueExhibit = document.querySelector('#statue-exhibit');
 const statueChat = document.querySelector('#statue-chat');
+const statueDialogLayer = document.querySelector('#statue-dialog-layer');
+const statueDialogInertStates = new Map();
 const statuePortrait = statueChat.querySelector('.statue-portrait');
 const statueConversation = statueChat.querySelector('.statue-conversation');
 const statueMessage = statueChat.querySelector('#statue-message');
@@ -349,6 +369,7 @@ const moonlitPortal = document.querySelector('#moonlit-portal');
 const moonlitPreview = document.querySelector('#moonlit-preview');
 const moonlitWorld = document.querySelector('#moonlit-world');
 let openingMoonlitWorld = false;
+let moonlitSceneryReady = Promise.resolve();
 const doeConceptBoard = document.querySelector('#doe-concept-board');
 const doeHologram = document.querySelector('#doe-hologram');
 const doeFinalPoster = document.querySelector('#doe-final-poster');
@@ -491,6 +512,8 @@ function positionGalleryPortal(portal, artwork) {
 async function openDoeWorld() {
   if (openingDoe || activeScene === 'doe') return;
   openingDoe = true;
+  setWorldTransitionCursor('doe', true);
+  const windowEpoch = museumWindowEpoch;
   doePortal.disabled = true;
   doePlaquePortal.disabled = true;
   canvas.setAttribute('aria-busy', 'true');
@@ -502,6 +525,7 @@ async function openDoeWorld() {
   try {
     await Promise.all(cover.map(animation => animation.finished));
     await doeAssetsReady;
+    if (windowEpoch !== museumWindowEpoch) return;
     museumPlayer = { ...player, walkTime: 0 };
     activeScene = 'doe';
     renderRoom();
@@ -522,6 +546,7 @@ async function openDoeWorld() {
     clear.forEach(animation => animation.cancel());
     museum.inert = false;
     openingDoe = false;
+    setWorldTransitionCursor('doe', false);
     doePortal.disabled = false;
     doePlaquePortal.disabled = false;
     canvas.removeAttribute('aria-busy');
@@ -672,6 +697,7 @@ function animateArcadeLift(ascending) {
   return new Promise(resolve => {
     let started;
     function step(now) {
+      if (state.cancelled) { resolve(); return; }
       started ??= now;
       const elapsedFrame = reducedMotion.matches ? lastFrame
         : Math.min(lastFrame, Math.floor((now - started) / arcadeLiftAssets.frameDurationMs));
@@ -697,6 +723,7 @@ function releaseArcadeLift() {
 async function showWhackPreview() {
   if (arcadeLift || whackPreview.open || activeScene !== 'museum') return;
   arcadeLift = { frame: 0, phase: 'loading' };
+  const state = arcadeLift;
   const museum = document.querySelector('.gallery');
   museum.inert = true;
   museum.classList.add('is-arcade-riding');
@@ -704,7 +731,9 @@ async function showWhackPreview() {
   player.back = true;
   try {
     await loadArcadeLift();
+    if (state.cancelled) return;
     await animateArcadeLift(true);
+    if (state.cancelled) return;
     arcadeLift.phase = 'playing';
     whackFrame.src = 'whack-a-mole/index.html';
     whackPreview.showModal();
@@ -828,16 +857,22 @@ function playMoonlitFire(context, sheet, start, end, duration) {
 async function enterMoonlitWorld() {
   if (openingMoonlitWorld || !moonlitPreview.open) return;
   openingMoonlitWorld = true;
+  setWorldTransitionCursor('moonlit', true);
+  const windowEpoch = museumWindowEpoch;
   const fire = document.createElement('canvas');
   fire.className = 'moonlit-fire-transition';
   fire.setAttribute('aria-hidden', 'true');
 
   try {
+    // Prepare the complete balcony and its extended floor before revealing the world.
+    await moonlitSceneryReady;
+    if (windowEpoch !== museumWindowEpoch) return;
     if (!reducedMotion.matches) {
       moonlitPreview.inert = true;
       const sheet = new Image();
       sheet.src = 'assets/moonlit/fire-breath-frames.png';
       const loaded = await sheet.decode().then(() => true, () => false);
+      if (windowEpoch !== museumWindowEpoch) return;
       if (loaded) {
         const frames = maskMoonlitFire(sheet);
         fire.width = sheet.naturalWidth / 4;
@@ -845,7 +880,7 @@ async function enterMoonlitWorld() {
         const context = fire.getContext('2d');
         if (frames && context) {
           moonlitWorld.append(fire);
-          moonlitWorld.showModal();
+          moonlitWorld.show();
           moonlitWorld.inert = true;
           moonlitPreview.close();
           await playMoonlitFire(context, frames, 0, 3, 390);
@@ -855,12 +890,15 @@ async function enterMoonlitWorld() {
       }
     }
     moonlitPreview.close();
-    moonlitWorld.showModal();
+    moonlitWorld.show();
+  } catch (error) {
+    console.error('Could not load Moonlit Castle', error);
   } finally {
     fire.remove();
     moonlitPreview.inert = false;
     moonlitWorld.inert = false;
     openingMoonlitWorld = false;
+    setWorldTransitionCursor('moonlit', false);
     if (moonlitWorld.open) moonlitWorld.querySelector('.moonlit-balcony').focus({ preventScroll: true });
   }
 }
@@ -1028,13 +1066,40 @@ function typeStatueMessage(message, onComplete, pauseAfter) {
 function showStatueChat() {
   if (activeScene !== 'museum' || statueChat.open) return;
 
+  for (const child of canvas.parentElement.children) {
+    if (child === statueDialogLayer) continue;
+    statueDialogInertStates.set(child, child.inert);
+    child.inert = true;
+  }
+  statueDialogLayer.hidden = false;
   clearTimeout(statueFarewellTimer);
   statueChoices.inert = true;
   const greetingPauses = ['Hey!'.length, 'Hey! are you lost?'.length];
   typeStatueMessage(statueGreeting, () => { statueChoices.inert = false; }, greetingPauses);
-  statueChat.showModal();
+  statueChat.show();
   statueConversation.scrollTop = 0;
 }
+
+statueDialogLayer.addEventListener('click', event => {
+  if (event.target === statueDialogLayer) statueChat.close();
+});
+statueChat.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    statueChat.close();
+  } else if (event.key === 'Tab') {
+    const buttons = Array.from(statueChat.querySelectorAll('button:not([disabled])'))
+      .filter(button => !button.closest('[inert]'));
+    const first = buttons[0], last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  }
+});
 
 statueChoices.addEventListener('click', event => {
   const choice = event.target.closest('button[data-reply]');
@@ -1054,9 +1119,13 @@ statueChoices.addEventListener('click', event => {
 
 statueChat.addEventListener('close', () => {
   if (statueChat.open) return;
+  statueDialogLayer.hidden = true;
+  for (const [element, inert] of statueDialogInertStates) element.inert = inert;
+  statueDialogInertStates.clear();
   clearTimeout(statueFarewellTimer);
   cancelAnimationFrame(statueTypingFrame);
   statueSpeech?.cancel();
+  statueExhibit.focus({ preventScroll: true });
 });
 
 statueExhibit.addEventListener('click', () => {

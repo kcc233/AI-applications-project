@@ -88,8 +88,12 @@
     }
   }
 
-  if (balconyArt.naturalWidth) paintFloorExtension();
-  else balconyArt.addEventListener('load', paintFloorExtension, { once: true });
+  moonlitSceneryReady = Promise.all(Array.from(world.querySelectorAll('img'), image => image.decode()))
+    .then(() => {
+      paintFloorExtension();
+      updateVisibleFloor();
+    });
+  moonlitSceneryReady.catch(() => {});
 
   function paintKnight() {
     if (!world.open) return;
@@ -269,6 +273,11 @@
   });
 
   world.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      if (!openingMoonlitWorld) world.close();
+      return;
+    }
     const direction = movementDirection(event.key);
     if (!direction) return;
     exhibit = null;

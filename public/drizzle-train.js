@@ -130,6 +130,14 @@
   });
 
   drizzleWorld.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      if (enteringWorld) return;
+      if (phone.open) phone.close();
+      else drizzleWorld.close();
+      return;
+    }
+    if (phone.open) return;
     const direction = movementDirection(event.key);
     if (!direction) return;
     event.preventDefault();
@@ -162,7 +170,7 @@
 
   function showTrain() {
     Object.assign(rider, spawn);
-    drizzleWorld.showModal();
+    drizzleWorld.show();
     drizzlePreview.close();
     paintRider();
   }
@@ -180,11 +188,14 @@
   enterWorld.addEventListener('click', async () => {
     if (enteringWorld || drizzleWorld.open || !drizzlePreview.open) return;
     enteringWorld = true;
+    setWorldTransitionCursor('drizzle', true);
+    const windowEpoch = museumWindowEpoch;
+    const game = canvas.parentElement;
     const wipe = document.createElement('canvas');
 
     try {
       const frames = reducedMotion.matches ? null : await loadTransitionFrames();
-      if (!drizzlePreview.open) return;
+      if (!drizzlePreview.open || windowEpoch !== museumWindowEpoch) return;
       const context = frames && wipe.getContext('2d');
       if (!context) {
         showTrain();
@@ -195,14 +206,16 @@
       wipe.setAttribute('aria-hidden', 'true');
       wipe.width = frames[0].naturalWidth;
       wipe.height = frames[0].naturalHeight;
-      drizzlePreview.append(wipe);
-      drizzlePreview.inert = true;
+      drizzlePreview.close();
+      game.append(wipe);
+      game.inert = true;
 
       await new Promise(resolve => {
         let index = 0;
         let nextFrameAt;
 
         function drawFrame(now) {
+          if (windowEpoch !== museumWindowEpoch) { resolve(); return; }
           nextFrameAt ??= now;
           if (now >= nextFrameAt) {
             if (index === frames.length) {
@@ -233,6 +246,8 @@
       drizzlePreview.inert = false;
       drizzleWorld.inert = false;
       enteringWorld = false;
+      setWorldTransitionCursor('drizzle', false);
+      game.inert = document.querySelector('#xp-game-window').hidden;
       if (drizzleWorld.open) train.focus({ preventScroll: true });
     }
   });
@@ -242,7 +257,8 @@
     phone.classList.remove('is-unlocked');
     lockScreen.inert = false;
     showPhoneApp(null);
-    phone.showModal();
+    drizzleWorld.classList.add('is-phone-open');
+    phone.show();
     paintRider();
   });
   lockScreen.addEventListener('click', () => {
@@ -284,8 +300,13 @@
   }
   closePhone.addEventListener('click', () => phone.close());
   phone.addEventListener('close', () => {
+    drizzleWorld.classList.remove('is-phone-open');
     showPhoneApp(null);
     paintRider();
+    if (drizzleWorld.open) openPhone.focus({ preventScroll: true });
+  });
+  canvas.addEventListener('museumwindowclose', () => {
+    if (drizzleWorld.open) drizzleWorld.close();
   });
   drizzleWorld.addEventListener('close', () => {
     if (phone.open) phone.close();
