@@ -24,11 +24,66 @@ const signupMessage = document.querySelector('#xp-signup-message');
 const loginMessage = document.querySelector('#xp-login-message');
 let loginPending = false;
 let signupPending = false;
+const startupSoundUrl = new URL('assets/audio/windows-xp-startup.mp3', document.currentScript.src);
+let startupAudioContext;
+let startupAudioBuffer;
+let startupAudioSource;
+let startupSoundReady;
+let startupPlayback = 0;
+
+function prepareStartupSound() {
+  try {
+    startupAudioContext ??= new (window.AudioContext || window.webkitAudioContext)();
+    // Unlock audio within the submit gesture, before account authentication finishes.
+    const resumed = startupAudioContext.resume();
+    startupAudioBuffer ??= fetch(startupSoundUrl)
+      .then(response => {
+        if (!response.ok) throw new Error('Startup sound unavailable');
+        return response.arrayBuffer();
+      })
+      .then(data => startupAudioContext.decodeAudioData(data))
+      .catch(error => { startupAudioBuffer = undefined; throw error; });
+    return Promise.all([resumed, startupAudioBuffer]).then(([, buffer]) => buffer).catch(error => {
+      console.warn('Startup sound could not load', error);
+      return null;
+    });
+  } catch (error) {
+    console.warn('Startup audio unavailable', error);
+    return Promise.resolve(null);
+  }
+}
+
+function stopStartupSound() {
+  startupPlayback += 1;
+  if (startupAudioSource) {
+    startupAudioSource.stop();
+    startupAudioSource.disconnect();
+    startupAudioSource = undefined;
+  }
+}
+
+async function playStartupSound() {
+  stopStartupSound();
+  const current = startupPlayback;
+  try {
+    const buffer = await startupSoundReady;
+    if (!buffer || current !== startupPlayback || xpDesktop.hidden || startupAudioContext.state !== 'running') return;
+    startupAudioSource = startupAudioContext.createBufferSource();
+    startupAudioSource.buffer = buffer;
+    startupAudioSource.connect(startupAudioContext.destination);
+    startupAudioSource.start();
+  } catch (error) {
+    console.warn('Startup sound could not play', error);
+  }
+}
+
+document.addEventListener('desktoplogout', stopStartupSound);
 
 function openDesktop(user = null) {
   loginForm.querySelector('#xp-password').value = '';
   entrance.hidden = true;
   xpDesktop.hidden = false;
+  playStartupSound();
   document.dispatchEvent(new CustomEvent('desktoplogin', { detail: { email: user?.email || null } }));
   updateDesktopClock();
   museumShortcut.focus({ preventScroll: true });
@@ -98,12 +153,14 @@ loginForm.addEventListener('submit', async event => {
   loginMessage.dataset.tone = '';
   loginMessage.textContent = '';
   // Keep the original Reece guest entry available for browsing the public museum.
-  if (username === 'Reece' && !password) {
-    openDesktop();
+  const guestLogin = username === 'Reece' && !password;
+  if (!guestLogin && (!username.includes('@') || !password)) {
+    loginMessage.textContent = 'Enter your email address and password.';
     return;
   }
-  if (!username.includes('@') || !password) {
-    loginMessage.textContent = 'Enter your email address and password.';
+  startupSoundReady = prepareStartupSound();
+  if (guestLogin) {
+    openDesktop();
     return;
   }
   loginPending = true;

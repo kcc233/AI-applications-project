@@ -690,6 +690,7 @@ canvas:focus-visible { outline: 3px solid #ffe092; outline-offset: -3px; }
   --poster-ratio: 16 / 9;
 }
 .puma-preview { --preview-button-width: 0px; }
+.moonlit-original-preview { --preview-button-width: 0px; }
 .drizzle-preview {
   --poster-width: 560px;
   --poster-ratio: 398 / 858;
@@ -1285,6 +1286,8 @@ canvas:focus-visible { outline: 3px solid #ffe092; outline-offset: -3px; }
   top: 76%;
   width: 12.1%;
   aspect-ratio: 1216 / 1293;
+  padding: 0;
+  border: 0;
   transform: translate(-50%, -89.7%);
 }
 .moonlit-easel {
@@ -1303,7 +1306,7 @@ canvas:focus-visible { outline: 3px solid #ffe092; outline-offset: -3px; }
   border: 0;
   transform: translate(-42.2%, -100%);
 }
-.moonlit-easel:focus-visible { outline: 2px solid #ffdaa1; outline-offset: -2px; }
+.moonlit-easel:focus-visible, .moonlit-sketchbook:focus-visible { outline: 2px solid #ffdaa1; outline-offset: -2px; }
 @media (max-aspect-ratio: 1/1) {
   .moonlit-sketchbook { left: calc(25vw - var(--balcony-left)); }
   .moonlit-easel { left: calc(61vw - var(--balcony-left)); }

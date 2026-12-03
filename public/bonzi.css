@@ -1,0 +1,52 @@
+.bonzi-assistant {
+  position: absolute;
+  z-index: 4;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(46px + env(safe-area-inset-bottom));
+  width: 132px;
+  pointer-events: none;
+}
+.bonzi-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 165px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: var(--site-cursor-hand, pointer);
+  pointer-events: auto;
+  filter: drop-shadow(1px 3px 2px #193a5d55);
+}
+.bonzi-button img, .bonzi-button canvas { position: absolute; bottom: 0; left: 0; display: block; width: 100%; pointer-events: none; }
+.bonzi-button img { height: auto; }
+.bonzi-button canvas { height: 100%; }
+.bonzi-button:hover { filter: drop-shadow(0 0 4px #fff6); }
+.bonzi-button:focus-visible { outline: 1px dotted white; outline-offset: 3px; }
+.bonzi-button:disabled { cursor: var(--site-cursor-arrow, default); }
+.bonzi-help {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 13px);
+  width: min(350px, calc(100vw - 36px));
+  padding: 15px 26px 15px 14px;
+  border: 2px solid #6c6853;
+  border-radius: 7px;
+  background: #ffffd1;
+  box-shadow: 2px 3px 5px #16263e44;
+  color: #222115;
+  font: 14px/1.45 Tahoma, Verdana, Arial, sans-serif;
+  pointer-events: auto;
+}
+.bonzi-help::before, .bonzi-help::after { content: ""; position: absolute; clip-path: polygon(0 0, 100% 0, 100% 100%); pointer-events: none; }
+.bonzi-help::before { right: 38px; bottom: -17px; width: 20px; height: 18px; background: #6c6853; }
+.bonzi-help::after { right: 40px; bottom: -12px; width: 15px; height: 14px; background: #ffffd1; }
+.bonzi-help p { max-height: max(80px, calc(100dvh - 290px)); margin: 0; overflow-y: auto; overscroll-behavior: contain; }
+.bonzi-help-close { position: absolute; top: 3px; right: 3px; display: grid; place-items: center; width: 23px; height: 23px; padding: 0; border: 0; border-radius: 2px; background: transparent; color: #6c6853; font: 20px Arial, sans-serif; cursor: var(--site-cursor-hand, pointer); }
+.bonzi-help-close:hover, .bonzi-help-close:focus-visible { background: #e5e5ad; color: #262313; }
+@media (max-width: 500px), (max-height: 520px) {
+  .bonzi-assistant { right: 14px; width: 104px; }
+  .bonzi-button { height: 130px; }
+  .bonzi-help { width: min(320px, calc(100vw - 28px)); font-size: 13px; }
+  .bonzi-help p { max-height: max(80px, calc(100dvh - 240px)); }
+}

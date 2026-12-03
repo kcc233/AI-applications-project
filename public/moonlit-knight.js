@@ -2,8 +2,10 @@
   const world = document.querySelector('#moonlit-world');
   const balcony = world.querySelector('.moonlit-balcony');
   const easel = balcony.querySelector('.moonlit-easel');
+  const sketchbook = balcony.querySelector('.moonlit-sketchbook');
   const scraps = balcony.querySelector('.moonlit-scraps');
   const parchmentPhotos = document.querySelector('#moonlit-photo-preview');
+  const originalArtwork = document.querySelector('#moonlit-original-preview');
   const referenceAssets = document.querySelector('#moonlit-assets-preview');
   const balconyArt = balcony.querySelector('img');
   const extension = world.querySelector('#moonlit-floor');
@@ -16,7 +18,7 @@
   const edgeMargin = 48;
   const propClearance = 32;
   const props = [
-    { element: balcony.querySelector('.moonlit-sketchbook'), base: [.31, .65, .897], approach: .48 },
+    { element: sketchbook, base: [.31, .65, .897], approach: .48 },
     { element: easel, base: [.25, .80, 1], approach: .42 },
     { element: balcony.querySelector('.moonlit-map-table img'), base: [.11, .89, .986], approach: .5 },
   ];
@@ -241,7 +243,7 @@
   }
 
   scraps.addEventListener('pointerdown', event => event.stopPropagation());
-  for (const [element, dialog] of [[easel, parchmentPhotos], [scraps, referenceAssets]]) {
+  for (const [element, dialog] of [[sketchbook, parchmentPhotos], [easel, originalArtwork], [scraps, referenceAssets]]) {
     element.addEventListener('click', () => {
       if (!world.open || dialog.open) return;
       if (!obstacles.length) updateVisibleFloor();
@@ -255,7 +257,7 @@
   balcony.addEventListener('pointerdown', event => {
     if (event.button !== 0) return;
     const clickedProp = event.target.closest('.moonlit-prop');
-    if (clickedProp === easel) return;
+    if (clickedProp === easel || clickedProp === sketchbook) return;
     const prop = obstacles.find(obstacle => obstacle.element === clickedProp);
     if (prop) {
       exhibit = null;

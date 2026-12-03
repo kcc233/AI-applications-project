@@ -50,6 +50,7 @@
     logOff.disabled = true;
     try {
       window.ReeceAccounts.signOut();
+      document.dispatchEvent(new CustomEvent('desktoplogout'));
       if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
       canvas.dispatchEvent(new CustomEvent('museumwindowclose'));
       for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();

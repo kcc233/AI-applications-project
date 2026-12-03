@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="portfolio.css">
     <link rel="stylesheet" href="about.css">
     <link rel="stylesheet" href="start-menu.css?v=eyefind-1">
+    <link rel="stylesheet" href="bonzi.css">
     <link rel="preload" as="image" href="assets/doe-preview/rising-smoke-frames.png">
     <link rel="preload" as="image" href="assets/moonlit/fire-breath-frames.png">
     <link rel="preload" as="image" href="assets/doe-hologram/activation.png">
@@ -19,15 +20,16 @@
     <script src="doe-scene.js" defer></script>
     <script src="character.js" defer></script>
     <script src="drizzle-train.js" defer></script>
-    <script src="moonlit-knight.js" defer></script>
+    <script src="moonlit-knight.js?v=exhibits-2" defer></script>
     <script src="doe-carousel.js" defer></script>
     <script src="airpod-book.js" defer></script>
     <script src="firebase-web-config.js" defer></script>
     <script src="account-auth.js?v=start-menu-1" defer></script>
-    <script src="entrance.js?v=start-menu-1" defer></script>
+    <script src="entrance.js?v=startup-sound-1" defer></script>
     <script src="portfolio.js" defer></script>
     <script src="about.js" defer></script>
-    <script src="start-menu.js" defer></script>
+    <script src="start-menu.js?v=bonzi-1" defer></script>
+    <script src="bonzi.js?v=voice-3" defer></script>
       <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/branding/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/branding/favicon-180.png">
@@ -36,9 +38,9 @@
     <section id="entrance" class="entrance" aria-label="Log on to Reece's computer">
       <div id="xp-login-panel" class="xp-login" role="region" aria-labelledby="xp-login-title">
         <h1 id="xp-login-title" class="xp-titlebar">Log on to Reece's computer</h1>
-        <div class="xp-brand" aria-label="Macrosoft GlassXD Professional">
+        <div class="xp-brand" aria-label="Macrosoft Glassxd Professional">
           <div class="xp-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="xp-wordmark" aria-hidden="true"><em>Macrosoft</em>Glass<span>XD</span><small>Professional</small></div>
+          <div class="xp-wordmark" aria-hidden="true"><em>Macrosoft</em>Glass<span>xd</span><small>Professional</small></div>
           <span class="xp-brand-company" aria-hidden="true">Macrosoft</span>
         </div>
         <form class="xp-login-form">
@@ -62,9 +64,9 @@
       </div>
       <div id="xp-signup-panel" class="xp-login xp-signup" role="region" aria-labelledby="xp-signup-title" hidden>
         <h2 id="xp-signup-title" class="xp-titlebar">Create an account on Reece's computer</h2>
-        <div class="xp-brand" aria-label="Macrosoft GlassXD Professional">
+        <div class="xp-brand" aria-label="Macrosoft Glassxd Professional">
           <div class="xp-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="xp-wordmark" aria-hidden="true"><em>Macrosoft</em>Glass<span>XD</span><small>Professional</small></div>
+          <div class="xp-wordmark" aria-hidden="true"><em>Macrosoft</em>Glass<span>xd</span><small>Professional</small></div>
           <span class="xp-brand-company" aria-hidden="true">Macrosoft</span>
         </div>
         <form id="xp-signup-form" class="xp-login-form">
@@ -99,6 +101,16 @@
           <span>portfolio</span>
         </button>
       </div>
+      <aside id="bonzi-assistant" class="bonzi-assistant" aria-label="BonziBuddy desktop helper">
+        <div id="bonzi-help" class="bonzi-help" hidden>
+          <button id="bonzi-help-close" class="bonzi-help-close" type="button" aria-label="Dismiss BonziBuddy’s message">×</button>
+          <p role="status" aria-live="polite">Click on ABOUT-ME.txt to learn about Reece. Open museumgame.exe to view projects in a more interactive way! Or if you just want to see the artwork right away, open portfolio!</p>
+        </div>
+        <button id="bonzi-button" class="bonzi-button" type="button" aria-label="Ask BonziBuddy for help" aria-controls="bonzi-help" aria-expanded="false" aria-busy="false">
+          <img id="bonzi-idle" src="assets/bonzi/idle.webp" width="132" height="132" alt="" draggable="false">
+          <canvas id="bonzi-animation" width="160" height="200" aria-hidden="true" hidden></canvas>
+        </button>
+      </aside>
       <footer class="xp-taskbar" aria-label="Desktop taskbar">
         <button id="xp-start-button" class="xp-start" type="button" aria-expanded="false" aria-controls="xp-start-menu">
           <span class="xp-flag xp-start-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -321,15 +333,15 @@ rcatalogo01@mylangara.ca</pre>
           <span></span><span></span><span></span>
           <span></span><span></span><span></span>
         </button>
-        <div class="moonlit-prop moonlit-sketchbook" role="img" aria-label="Open castle sketchbook on a stone lectern">
+        <button class="moonlit-prop moonlit-sketchbook" type="button" aria-label="Walk to the book and view early iterations" aria-haspopup="dialog" aria-controls="moonlit-photo-preview">
           <span class="moonlit-prop-glow" aria-hidden="true"></span>
-        </div>
-        <button class="moonlit-prop moonlit-easel" type="button" aria-label="Walk to the painting stand and view the parchment photos" aria-haspopup="dialog">
+        </button>
+        <button class="moonlit-prop moonlit-easel" type="button" aria-label="Walk to the painting stand and view the original artwork" aria-haspopup="dialog" aria-controls="moonlit-original-preview">
           <span class="moonlit-prop-glow" aria-hidden="true"></span>
         </button>
         <canvas id="moonlit-knight" width="1672" height="1197" aria-hidden="true"></canvas>
       </div>
-      <p id="moonlit-controls" class="sr-only">Click or tap the balcony floor or use the arrow keys or W, A, S, and D to move the knight. Select the painting stand to view the parchment photos, or select the scattered papers to view the reference assets. Press Escape to return to the museum.</p>
+      <p id="moonlit-controls" class="sr-only">Click or tap the balcony floor or use the arrow keys or W, A, S, and D to move the knight. Select the book to view early iterations, the painting stand to view the original artwork, or the scattered papers to view the reference assets. Press Escape to return to the museum.</p>
       <button id="moonlit-world-back" class="back-button" type="button">Back to museum</button>
     </dialog>
     <dialog id="drizzle-world" class="drizzle-world" aria-label="Drizzle train car">
@@ -469,10 +481,14 @@ rcatalogo01@mylangara.ca</pre>
       <iframe title="SlopeStyle magazine website"></iframe>
     </dialog>
 
-    <dialog id="moonlit-photo-preview" class="doe-preview moonlit-photo-preview" aria-label="Castle parchment photos" data-carousel>
-      <button class="doe-preview-close" type="button" aria-label="Close parchment photos" autofocus><span aria-hidden="true"></span></button>
+    <dialog id="moonlit-original-preview" class="doe-preview moonlit-preview moonlit-original-preview" aria-label="Moonlit Dragon and Castle original artwork">
+      <button class="doe-preview-close" type="button" aria-label="Close original artwork" autofocus><span aria-hidden="true"></span></button>
+      <img class="doe-preview-poster" src="assets/moonlit/original-artwork.png" width="1920" height="1080" alt="Original Moonlit Dragon and Castle artwork: a dragon and sword above the clouds, with a mountaintop castle beneath a glowing full moon.">
+    </dialog>
+    <dialog id="moonlit-photo-preview" class="doe-preview moonlit-photo-preview" aria-label="Moonlit Dragon and Castle early iterations" data-carousel>
+      <button class="doe-preview-close" type="button" aria-label="Close early iterations" autofocus><span aria-hidden="true"></span></button>
       <img class="moonlit-assets-sign" src="assets/moonlit/references/early-iterations-sign.png" width="2172" height="724" alt="Early Iterations">
-      <section class="doe-carousel" aria-label="Parchment photos" aria-roledescription="carousel">
+      <section class="doe-carousel" aria-label="Early iterations" aria-roledescription="carousel">
         <div class="doe-carousel-cards">
           <button type="button" data-offset="0" aria-current="true" aria-label="Moon and clouds">
             <img src="assets/moonlit/references/moon-and-clouds-on-parchment.png" width="2220" height="1560" alt="" decoding="async" draggable="false">
