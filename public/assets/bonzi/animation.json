@@ -1,6 +1,6 @@
 {
-  "columns" : 6,
-  "durations" : [
+  "columns": 6,
+  "durations": [
     400,
     200,
     200,
@@ -20,6 +20,8 @@
     200,
     200
   ],
-  "height" : 200,
-  "width" : 160
+  "height": 200,
+  "width": 160,
+  "referenceHeight": 178,
+  "bottomPadding": 0
 }

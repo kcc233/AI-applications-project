@@ -11,18 +11,20 @@
   let voiceBuffer;
   let voiceSource;
   let voiceRequest = 0;
+  let greetingGeneration;
   const painter = canvas.getContext('2d');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let assets;
+  const assets = new Map();
   let generation = 0;
   let animation = 0;
 
-  function loadAnimation() {
-    assets ??= (async () => {
+  function loadAnimation(name = 'animation') {
+    if (assets.has(name)) return assets.get(name);
+    const request = (async () => {
       const sheet = new Image();
-      sheet.src = new URL('animation.png', assetRoot).href;
+      sheet.src = new URL(`${name}.png`, assetRoot).href;
       const [manifest] = await Promise.all([
-        fetch(new URL('animation.json', assetRoot)).then(response => {
+        fetch(new URL(`${name}.json`, assetRoot)).then(response => {
           if (!response.ok) throw new Error('Animation metadata unavailable');
           return response.json();
         }),
@@ -30,8 +32,9 @@
       ]);
       if (!Array.isArray(manifest.durations) || !manifest.durations.length || manifest.durations.some(duration => !(duration > 0))) throw new Error('Invalid animation timing');
       return { sheet, ...manifest };
-    })().catch(error => { assets = undefined; throw error; });
-    return assets;
+    })().catch(error => { assets.delete(name); throw error; });
+    assets.set(name, request);
+    return request;
   }
 
   function hideMessage() {
@@ -54,7 +57,13 @@
   }
   function stopVoice() {
     voiceRequest += 1;
+    if (greetingGeneration === generation) {
+      generation += 1;
+      finishAnimation();
+    }
+    greetingGeneration = undefined;
     if (voiceSource) {
+      voiceSource.onended = null;
       voiceSource.stop();
       voiceSource.disconnect();
       voiceSource = undefined;
@@ -63,6 +72,7 @@
   async function playVoice() {
     stopVoice();
     const current = voiceRequest;
+    greetingGeneration = generation;
     try {
       const buffer = await prepareVoice();
       if (current !== voiceRequest || bubble.hidden) return;
@@ -70,9 +80,15 @@
       voiceSource = audioContext.createBufferSource();
       voiceSource.buffer = buffer;
       voiceSource.connect(audioContext.destination);
-      voiceSource.start();
+      const source = voiceSource;
+      source.onended = () => {
+        if (current !== voiceRequest || source !== voiceSource) return;
+        stopVoice();
+      };
+      source.start();
     } catch (error) {
       console.warn('BonziBuddy voice could not play', error);
+      if (current === voiceRequest) stopVoice();
     }
   }
   function reset() {
@@ -86,6 +102,8 @@
     hideMessage();
   }
   function finishAnimation() {
+    cancelAnimationFrame(animation);
+    animation = 0;
     idle.hidden = false;
     canvas.hidden = true;
     button.disabled = false;
@@ -97,19 +115,25 @@
     playVoice();
   }
 
-  button.addEventListener('click', async () => {
-    if (button.disabled) return;
+  button.addEventListener('click', async event => {
+    const swing = event.detail === 3;
+    // Keep the button interactive so a triple-click can interrupt the greeting.
+    if (event.detail > 1 && !swing) return;
+    cancelAnimationFrame(animation);
+    animation = 0;
     hideMessage();
     const current = ++generation;
-    showMessage();
-    if (motion.matches) return;
-    button.disabled = true;
+    if (!swing) showMessage();
+    if (motion.matches) { finishAnimation(); return; }
     button.setAttribute('aria-busy', 'true');
     try {
-      const { sheet, width, height, columns, durations } = await loadAnimation();
+      const { sheet, width, height, columns, durations, referenceHeight = height, bottomPadding = 0 } = await loadAnimation(swing ? 'vine-swing' : 'animation');
       if (current !== generation) return;
       canvas.width = width;
       canvas.height = height;
+      // Scale from the character’s standing height, excluding transparent padding.
+      canvas.style.width = `${width / referenceHeight * 100}%`;
+      canvas.style.bottom = `${-bottomPadding / referenceHeight * 100}%`;
       painter.imageSmoothingEnabled = false;
       idle.hidden = true;
       canvas.hidden = false;
@@ -120,8 +144,8 @@
       function draw(now) {
         if (current !== generation) return;
         start ??= now;
-        const elapsed = now - start;
-        if (elapsed >= total) { animation = 0; finishAnimation(); return; }
+        const elapsed = swing ? now - start : (now - start) % total;
+        if (swing && elapsed >= total) { animation = 0; finishAnimation(); return; }
         const frame = ends.findIndex(end => elapsed < end);
         painter.clearRect(0, 0, width, height);
         painter.drawImage(sheet, frame % columns * width, Math.floor(frame / columns) * height, width, height, 0, 0, width, height);
@@ -133,7 +157,10 @@
       if (current === generation) finishAnimation();
     }
   });
-  for (const event of ['pointerenter', 'focus']) button.addEventListener(event, () => { loadAnimation().catch(() => {}); });
+  for (const event of ['pointerenter', 'focus']) button.addEventListener(event, () => {
+    loadAnimation().catch(() => {});
+    loadAnimation('vine-swing').catch(() => {});
+  });
   document.querySelector('#bonzi-help-close').addEventListener('click', hideMessage);
   assistant.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !bubble.hidden) {
