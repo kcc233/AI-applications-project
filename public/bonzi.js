@@ -7,6 +7,8 @@
   const idle = document.querySelector('#bonzi-idle');
   const canvas = document.querySelector('#bonzi-animation');
   const bubble = document.querySelector('#bonzi-help');
+  const message = bubble.querySelector('p');
+  const greeting = message.textContent;
   let audioContext;
   let voiceBuffer;
   let voiceSource;
@@ -100,6 +102,7 @@
     button.disabled = false;
     button.setAttribute('aria-busy', 'false');
     hideMessage();
+    message.textContent = greeting;
   }
   function finishAnimation() {
     cancelAnimationFrame(animation);

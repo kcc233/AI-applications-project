@@ -6,11 +6,11 @@
     <meta name="theme-color" content="#c49b55">
     <meta name="description" content="A quiet, sunlit pixel-art gallery room.">
     <title>RC</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=desktop-2">
     <link rel="stylesheet" href="portfolio.css">
     <link rel="stylesheet" href="about.css">
     <link rel="stylesheet" href="start-menu.css?v=eyefind-1">
-    <link rel="stylesheet" href="bonzi.css?v=grass-position-1">
+    <link rel="stylesheet" href="bonzi.css?v=question-mark-1">
     <link rel="preload" as="image" href="assets/doe-preview/rising-smoke-frames.png">
     <link rel="preload" as="image" href="assets/moonlit/fire-breath-frames.png">
     <link rel="preload" as="image" href="assets/doe-hologram/activation.png">
@@ -25,11 +25,11 @@
     <script src="airpod-book.js" defer></script>
     <script src="firebase-web-config.js" defer></script>
     <script src="account-auth.js?v=start-menu-1" defer></script>
-    <script src="entrance.js?v=startup-sound-1" defer></script>
+    <script src="entrance.js?v=desktop-2" defer></script>
     <script src="portfolio.js" defer></script>
     <script src="about.js" defer></script>
     <script src="start-menu.js?v=bonzi-1" defer></script>
-    <script src="bonzi.js?v=voice-loop-1" defer></script>
+    <script src="bonzi.js?v=desktop-2" defer></script>
       <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/branding/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/branding/favicon-180.png">
@@ -50,7 +50,7 @@
             <label for="xp-password">Password:</label>
             <input id="xp-password" type="password" autocomplete="current-password">
             <label for="xp-computer" class="xp-extra" hidden>Log on to:</label>
-            <select id="xp-computer" class="xp-extra" hidden><option>Reece's computer</option></select>
+            <select id="xp-computer" class="xp-extra" hidden><option value="reece">Reece's computer</option></select>
           </div>
           <p id="xp-login-message" class="xp-auth-message" role="status" aria-live="polite"></p>
           <div class="xp-actions">
@@ -106,6 +106,7 @@
           <button id="bonzi-help-close" class="bonzi-help-close" type="button" aria-label="Dismiss BonziBuddy’s message">×</button>
           <p role="status" aria-live="polite">Click on ABOUT-ME.txt to learn about Reece. Open museumgame.exe to view projects in a more interactive way! Or if you just want to see the artwork right away, open portfolio!</p>
         </div>
+        <img class="bonzi-question" src="assets/bonzi/question-mark.png" width="44" height="44" alt="" aria-hidden="true" draggable="false">
         <button id="bonzi-button" class="bonzi-button" type="button" aria-label="Ask BonziBuddy for help" aria-controls="bonzi-help" aria-expanded="false" aria-busy="false">
           <img id="bonzi-idle" src="assets/bonzi/idle.png" width="554" height="788" alt="" draggable="false">
           <canvas id="bonzi-animation" width="160" height="200" aria-hidden="true" hidden></canvas>

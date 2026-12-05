@@ -6,6 +6,21 @@
   width: 132px;
   pointer-events: none;
 }
+.bonzi-question {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translateX(-50%);
+  object-fit: cover;
+  /* Crop the supplied thumbnail to its round icon, excluding the checkerboard. */
+  clip-path: circle(47% at 50% 49%);
+  pointer-events: none;
+}
+.bonzi-assistant:has(.bonzi-help:not([hidden]), .bonzi-button[aria-busy="true"]) .bonzi-question {
+  visibility: hidden;
+}
 .bonzi-button {
   position: relative;
   display: block;
