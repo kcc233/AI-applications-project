@@ -208,6 +208,7 @@ canvas:focus-visible { outline: 3px solid #ffe092; outline-offset: -3px; }
   font-family: Tahoma, Verdana, Arial, sans-serif;
   color: #111;
 }
+.xp-login-group { width: min(100%, 440px); }
 .xp-login {
   width: min(100%, 440px);
   border: 2px solid #0855d8;
@@ -282,6 +283,7 @@ canvas:focus-visible { outline: 3px solid #ffe092; outline-offset: -3px; }
   font: 12px Tahoma, Verdana, Arial, sans-serif;
 }
 .xp-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 30px; }
+.xp-guest-actions { justify-content: center; margin-top: 16px; }
 .xp-language { margin-right: auto; padding: 2px; background: #719ccd; color: #fff; font-size: 10px; }
 .xp-actions button {
   min-width: 70px;
@@ -313,6 +315,7 @@ canvas:focus-visible { outline: 3px solid #ffe092; outline-offset: -3px; }
 .xp-auth-message[data-tone="success"] { color: #235b22; }
 .xp-actions button:disabled { color: #777; cursor: var(--site-cursor-arrow, default); }
 .xp-signup[aria-busy="true"] .xp-actions button { opacity: .65; }
+.xp-guest-actions button:focus-visible,
 .xp-login :focus-visible { outline: 1px dotted #111; outline-offset: 2px; }
 @media (max-width: 420px) {
   .xp-login-fields { padding-right: 0; }

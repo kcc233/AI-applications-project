@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#c49b55">
     <meta name="description" content="A quiet, sunlit pixel-art gallery room.">
     <title>RC</title>
-    <link rel="stylesheet" href="styles.css?v=desktop-2">
+    <link rel="stylesheet" href="styles.css?v=guest-1">
     <link rel="stylesheet" href="portfolio.css">
     <link rel="stylesheet" href="about.css">
     <link rel="stylesheet" href="start-menu.css?v=eyefind-1">
@@ -25,7 +25,7 @@
     <script src="airpod-book.js" defer></script>
     <script src="firebase-web-config.js" defer></script>
     <script src="account-auth.js?v=start-menu-1" defer></script>
-    <script src="entrance.js?v=desktop-2" defer></script>
+    <script src="entrance.js?v=guest-1" defer></script>
     <script src="portfolio.js" defer></script>
     <script src="about.js" defer></script>
     <script src="start-menu.js?v=bonzi-1" defer></script>
@@ -36,6 +36,7 @@
   </head>
   <body>
     <section id="entrance" class="entrance" aria-label="Log on to Reece's computer">
+      <div id="xp-login-group" class="xp-login-group">
       <div id="xp-login-panel" class="xp-login" role="region" aria-labelledby="xp-login-title">
         <h1 id="xp-login-title" class="xp-titlebar">Log on to Reece's computer</h1>
         <div class="xp-brand" aria-label="Macrosoft Glassxd Professional">
@@ -61,6 +62,10 @@
             <button id="xp-signup-open" class="xp-signup-button" type="button" aria-controls="xp-signup-panel">Sign up</button>
           </div>
         </form>
+      </div>
+      <div class="xp-actions xp-guest-actions">
+        <button id="xp-guest" type="button">Continue as guest</button>
+      </div>
       </div>
       <div id="xp-signup-panel" class="xp-login xp-signup" role="region" aria-labelledby="xp-signup-title" hidden>
         <h2 id="xp-signup-title" class="xp-titlebar">Create an account on Reece's computer</h2>

@@ -22,6 +22,8 @@ const signupPassword = document.querySelector('#xp-signup-password');
 const signupConfirm = document.querySelector('#xp-signup-confirm');
 const signupMessage = document.querySelector('#xp-signup-message');
 const loginMessage = document.querySelector('#xp-login-message');
+const loginGroup = document.querySelector('#xp-login-group');
+const guestButton = document.querySelector('#xp-guest');
 let loginPending = false;
 let signupPending = false;
 const startupSoundUrl = new URL('assets/audio/windows-xp-startup.mp3', document.currentScript.src);
@@ -90,6 +92,7 @@ function openDesktop(user = null) {
 }
 
 function setAccountView(signup) {
+  loginGroup.hidden = signup;
   loginPanel.hidden = signup;
   signupPanel.hidden = !signup;
   entrance.setAttribute('aria-label', signup ? "Create an account on Reece's computer" : "Log on to Reece's computer");
@@ -97,6 +100,7 @@ function setAccountView(signup) {
 }
 
 function setFormBusy(form, panel, busy) {
+  guestButton.disabled = loginPending || signupPending;
   panel.setAttribute('aria-busy', String(busy));
   for (const field of form.querySelectorAll('button, input, select')) field.disabled = busy;
 }
@@ -143,6 +147,13 @@ signupForm.addEventListener('submit', async event => {
     signupPending = false;
     setFormBusy(signupForm, signupPanel, false);
   }
+});
+
+guestButton.addEventListener('click', () => {
+  if (loginPending || signupPending) return;
+  loginMessage.textContent = '';
+  startupSoundReady = prepareStartupSound();
+  openDesktop();
 });
 
 loginForm.addEventListener('submit', async event => {
