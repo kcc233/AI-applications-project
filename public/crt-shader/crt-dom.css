@@ -1,0 +1,107 @@
+/* DOM adaptation of Serenity's CRTShader.js with full radial barrel distortion. */
+html.crt-enabled { background: #050608; }
+body.crt-enabled {
+  filter: url("#serenity-crt-filter");
+}
+/* Modal and fullscreen content is painted in the browser's top layer. */
+body.crt-enabled dialog:modal,
+body.crt-enabled :fullscreen {
+  filter: var(--crt-content-filter, none);
+}
+
+.crt-filter-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#crt-surface {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #fff;
+  pointer-events: none;
+  z-index: 2147483647;
+}
+#crt-surface::backdrop { background: transparent; pointer-events: none; }
+
+.crt-glass {
+  display: none;
+  position: absolute;
+  inset: 0;
+  /* Curved glass edge, dark corners, static scanlines and reflected light. */
+  filter: url("#serenity-crt-geometry");
+  background-image:
+    linear-gradient(118deg, #e5f5ff10, #ffffff03 23%, transparent 24% 72%, #c5e5ff05),
+    radial-gradient(ellipse at 28% -18%, #ffffff1a, transparent 58%);
+  background-size: 100% 100%;
+}
+/* Reference flicker: sin(time * 110), amplitude .016. */
+.crt-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  animation: crt-reference-flicker 57.12ms linear infinite;
+}
+@keyframes crt-reference-flicker {
+  0%, 100% { opacity: .016; }
+  25% { opacity: 0; }
+  75% { opacity: var(--crt-flicker, .032); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crt-glass::before { animation: none; opacity: 0; }
+}
+.crt-bezel {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+body.crt-enabled :is(.crt-glass, .crt-bezel) { display: block; }
+
+.crt-toggle {
+  position: absolute;
+  top: max(calc(5.5vh + 12px), env(safe-area-inset-top));
+  right: max(calc(5.5vw + 12px), env(safe-area-inset-right));
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: linear-gradient(#4095ff, #0877ed 12%, #0055d7 80%, #003eac);
+  box-shadow: inset 1px 1px #85b9ff, 1px 2px 4px #001d5c77;
+  color: #fff;
+  font: bold 11px/1.3 Tahoma, Verdana, Arial, sans-serif;
+  text-shadow: 1px 1px #003b8e;
+  pointer-events: auto;
+  cursor: var(--site-cursor-hand, pointer);
+}
+.crt-toggle[aria-pressed="false"] {
+  background: linear-gradient(#f8f7f0, #ece9d8);
+  color: #222;
+  text-shadow: none;
+  border-color: #7f9db9;
+}
+/* Leave application titlebar/close buttons clear, including narrow screens. */
+body:has(#xp-desktop:not([hidden])) .crt-toggle {
+  top: auto;
+  bottom: calc(5.5vh + 44px + env(safe-area-inset-bottom));
+}
+.crt-toggle:hover { filter: brightness(1.12); }
+.crt-toggle:focus-visible { outline: 2px solid #ffe092; outline-offset: 3px; }
+@media print {
+  body.crt-enabled, body.crt-enabled dialog:modal, body.crt-enabled :fullscreen { filter: none; }
+  #crt-surface { display: none; }
+}
